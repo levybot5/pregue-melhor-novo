@@ -13,6 +13,7 @@ import { recordSubscriptionEvent, type SubscriptionStatusValue } from "./subscri
 import { grantKitAccess } from "./kit";
 import { grantEbookAccess } from "./ebook";
 import { grantReferralRewardIfEligible } from "./referral";
+import { resolvePartner, planPriceFor, partnerCommissionFor } from "./partners";
 import {
   PLANS,
   KIT_PRICE,
@@ -67,6 +68,10 @@ export type PendingPurchaseRow = {
   // correspondência 4.6/10 no Gerenciador de Eventos da Meta).
   client_ip: string | null;
   client_user_agent: string | null;
+  // Parceiro de quem foi a venda (ver partners.ts) — nulos fora dele.
+  partner_code?: string | null;
+  partner_commission?: number | null;
+  partner_split?: boolean;
 };
 
 // x-forwarded-for pode vir "ip1, ip2, ip3" (proxies encadeados) — o
@@ -97,6 +102,8 @@ async function insertPendingPurchase(
     isEbookOnly?: boolean;
     fbc?: string;
     fbp?: string;
+    partnerCode?: string;
+    partnerCommission?: number;
   },
 ): Promise<PendingPurchaseRow> {
   const { ip, userAgent } = await getRequestMeta();
@@ -117,6 +124,14 @@ async function insertPendingPurchase(
       fbp: options?.fbp ?? null,
       client_ip: ip,
       client_user_agent: userAgent,
+      // Só entram quando há parceiro: assim, mesmo antes da migration de
+      // parceiros rodar, nenhuma compra normal depende das colunas novas.
+      ...(options?.partnerCode
+        ? {
+            partner_code: options.partnerCode,
+            partner_commission: options.partnerCommission ?? 0,
+          }
+        : {}),
     })
     .select()
     .single();
@@ -183,9 +198,18 @@ export async function createPixPurchase(input: PixPurchaseInput): Promise<PixPur
   }
 
   const plan = PLANS[input.planId];
+  const deviceId = await getOrCreateDeviceId();
+  const user = await getCurrentUser();
+
+  // Preço e comissão de parceiro são sempre decididos aqui no servidor
+  // (conta atrelada ou cookie do link) — nunca vêm do navegador.
+  const partner = await resolvePartner(user?.id ?? null);
+  const planPrice = planPriceFor(plan.id, partner);
+  const commission = partnerCommissionFor(plan.id, partner);
+
   const extras =
     (input.includeKit ? KIT_PRICE : 0) + (input.includeEbook ? EBOOK_PRICE : 0);
-  const amount = Math.round((plan.price + extras) * 100) / 100;
+  const amount = Math.round((planPrice + extras) * 100) / 100;
   const extraLabels = [
     input.includeKit ? KIT_LABEL : null,
     input.includeEbook ? EBOOK_LABEL : null,
@@ -195,9 +219,6 @@ export async function createPixPurchase(input: PixPurchaseInput): Promise<PixPur
       ? `Pregue Melhor Pro ${plan.label} + ${extraLabels.join(" + ")} — ${plan.days} dias de acesso`
       : `Pregue Melhor Pro ${plan.label} — ${plan.days} dias de acesso`;
 
-  const deviceId = await getOrCreateDeviceId();
-  const user = await getCurrentUser();
-
   const purchase = await insertPendingPurchase("pix", deviceId, user?.id ?? null, {
     amount,
     planId: plan.id,
@@ -206,6 +227,9 @@ export async function createPixPurchase(input: PixPurchaseInput): Promise<PixPur
     includesEbook: input.includeEbook,
     fbc: input.fbc,
     fbp: input.fbp,
+    ...(partner && commission > 0
+      ? { partnerCode: partner.code, partnerCommission: commission }
+      : {}),
   });
 
   const customer = await createAsaasCustomer({
@@ -215,17 +239,47 @@ export async function createPixPurchase(input: PixPurchaseInput): Promise<PixPur
     externalReference: purchase.id,
   });
 
-  const payment = await createPixPayment({
-    customerId: customer.id,
-    value: amount,
-    externalReference: purchase.id,
-    description,
-  });
+  // Com a conta Asaas do parceiro configurada, a comissão é repassada
+  // sozinha na hora do pagamento (split). Se o Asaas recusar o split (ex.:
+  // wallet ainda não aprovada), a venda NÃO pode travar: cobra sem split e
+  // a comissão fica marcada como "a pagar manualmente".
+  const wantsSplit = Boolean(partner?.walletId && commission > 0);
+  let payment;
+  let splitApplied = false;
+  if (wantsSplit) {
+    try {
+      payment = await createPixPayment({
+        customerId: customer.id,
+        value: amount,
+        externalReference: purchase.id,
+        description,
+        split: [{ walletId: partner!.walletId!, fixedValue: commission }],
+      });
+      splitApplied = true;
+    } catch (error) {
+      console.error(
+        `[PARTNER] split recusado pelo Asaas (parceiro ${partner!.code}), cobrando sem split:`,
+        error,
+      );
+    }
+  }
+  if (!payment) {
+    payment = await createPixPayment({
+      customerId: customer.id,
+      value: amount,
+      externalReference: purchase.id,
+      description,
+    });
+  }
 
   const admin = getSupabaseAdminClient();
   const { error: updateError } = await admin
     .from("pending_purchases")
-    .update({ provider_customer_id: customer.id, provider_payment_id: payment.id })
+    .update({
+      provider_customer_id: customer.id,
+      provider_payment_id: payment.id,
+      ...(splitApplied ? { partner_split: true } : {}),
+    })
     .eq("id", purchase.id);
   if (updateError) throw updateError;
 
@@ -635,6 +689,20 @@ export async function activateSubscriptionFromPurchase(
   // caminho por onde toda ativação de compra passa) — nunca em grant
   // manual, que nem passa por aqui.
   await grantReferralRewardIfEligible(admin, userId);
+
+  // Atrela a conta ao parceiro de quem foi a venda (só na primeira vez):
+  // é isso que mantém o preço e a comissão dele nas renovações. Nunca
+  // bloqueia a ativação.
+  if (purchase.partner_code) {
+    const { error: partnerError } = await admin
+      .from("profiles")
+      .update({ partner_code: purchase.partner_code })
+      .eq("id", userId)
+      .is("partner_code", null);
+    if (partnerError) {
+      console.error("[PARTNER] falha ao atrelar conta ao parceiro (não bloqueia):", partnerError);
+    }
+  }
 
   const previousStatus = (existing?.status as SubscriptionStatusValue | undefined) ?? null;
   await recordSubscriptionEvent(admin, {

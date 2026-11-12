@@ -11,6 +11,7 @@ import {
   isPlanId,
   type SubscriptionStatus,
 } from "@/services/billing";
+import { resolvePartner, planPriceFor } from "@/services/billing/partners";
 import { DeleteAccountButton } from "./DeleteAccountButton";
 import { EditNameForm } from "./EditNameForm";
 import { AppHeader } from "@/components/AppHeader";
@@ -50,9 +51,11 @@ export default async function ContaPage() {
   const isPastDue = subscription?.status === "past_due";
   const daysUntilExpiry = getDaysUntilExpiry(subscription);
   const planId = subscription && isPlanId(subscription.plan) ? subscription.plan : null;
+  // Cliente de parceiro mostra o preço dele (ver partners.ts).
+  const partner = await resolvePartner(user.id);
   const planValueLabel = planId
-    ? `R$${PLANS[planId].price.toFixed(2).replace(".", ",")} / ${PLANS[planId].days} dias`
-    : "R$10/mês";
+    ? `R$${planPriceFor(planId, partner).toFixed(2).replace(".", ",")} / ${PLANS[planId].days} dias`
+    : `R$${planPriceFor("mensal", partner)}/mês`;
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://pregue-melhor-novo-gules.vercel.app";
   const referralLink = `${siteUrl}/cadastrar?ref=${user.id}`;

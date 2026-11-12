@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { DEVICE_ID_COOKIE } from "@/services/billing/device";
 import { REFERRAL_COOKIE } from "@/services/billing/referral";
+import { PARTNER_COOKIE, PARTNER_CODE_RE } from "@/services/billing/partners";
 
 // Cadastro é obrigatório antes de QUALQUER acesso ao app — inclusive
 // as 6 ferramentas de IA e a Home. O trial (3 gerações grátis) agora é
@@ -44,6 +45,7 @@ const DEVICE_ID_MAX_AGE_SECONDS = 60 * 60 * 24 * 400; // ~400 dias (máximo acei
 // mesma navegação (ao contrário do device_id, que o trial lê na
 // hora), só precisa sobreviver até o cadastro acontecer.
 const REFERRAL_MAX_AGE_SECONDS = 60 * 60 * 24 * 30; // 30 dias de janela de atribuição
+const PARTNER_MAX_AGE_SECONDS = 60 * 60 * 24 * 60; // 60 dias de janela de atribuição do parceiro
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Renomeado de middleware.ts para proxy.ts no Next.js 16 (mesma função).
@@ -76,7 +78,27 @@ export async function proxy(request: NextRequest) {
   const shouldSetReferralCookie =
     !request.cookies.get(REFERRAL_COOKIE)?.value && refParam !== null && UUID_RE.test(refParam);
 
+  // Link de parceiro (pastor que vende o app): /p/<codigo> ou ?p=<codigo>
+  // em qualquer página. Vale o ÚLTIMO link tocado; se o código não
+  // existir, resolvePartner() simplesmente ignora e o preço é o normal.
+  const partnerFromPath = request.nextUrl.pathname.match(/^\/p\/([a-z0-9-]+)\/?$/)?.[1];
+  const partnerParam = partnerFromPath ?? request.nextUrl.searchParams.get("p");
+  const partnerCode = partnerParam ? partnerParam.toLowerCase() : null;
+  const shouldSetPartnerCookie =
+    partnerCode !== null &&
+    PARTNER_CODE_RE.test(partnerCode) &&
+    request.cookies.get(PARTNER_COOKIE)?.value !== partnerCode;
+
   function finishWithDeviceCookie(res: NextResponse): NextResponse {
+    if (shouldSetPartnerCookie) {
+      res.cookies.set(PARTNER_COOKIE, partnerCode!, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+        maxAge: PARTNER_MAX_AGE_SECONDS,
+      });
+    }
     if (!existingDeviceId) {
       res.cookies.set(DEVICE_ID_COOKIE, deviceId, {
         httpOnly: true,
@@ -124,6 +146,8 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isPublic =
     PUBLIC_PATHS.includes(pathname) ||
+    // Página de vendas de parceiro (/p/<codigo>), pública como a /oferta.
+    pathname.startsWith("/p/") ||
     PUBLIC_API_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   const isAuthPath = AUTH_PATHS.includes(pathname);
 

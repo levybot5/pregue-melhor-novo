@@ -21,6 +21,9 @@ export type CreatePixPaymentInput = {
   value: number;
   externalReference: string;
   description?: string;
+  // Repasse automático (split do Asaas): parte do valor vai direto pra
+  // carteira de outra conta Asaas (parceiro), o resto fica com a gente.
+  split?: { walletId: string; fixedValue: number }[];
 };
 
 function todayIsoDate(): string {
@@ -35,6 +38,7 @@ export async function createPixPayment(input: CreatePixPaymentInput): Promise<As
     dueDate: todayIsoDate(),
     description: input.description,
     externalReference: input.externalReference,
+    ...(input.split && input.split.length > 0 ? { split: input.split } : {}),
   });
 }
 

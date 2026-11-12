@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { PLANS } from "@/services/billing/pricing";
+import { getCurrentUser } from "@/services/auth";
+import { resolvePartner, planPriceFor } from "@/services/billing/partners";
 import { AppHeader } from "@/components/AppHeader";
 import { BottomNav } from "@/components/home/BottomNav";
 
@@ -7,9 +9,15 @@ function formatPrice(value: number): string {
   return value.toFixed(2).replace(".", ",");
 }
 
-const TRIMESTRAL_MONTHLY_EQUIVALENT = formatPrice(PLANS.trimestral.price / 3);
+export default async function PlanosPage() {
+  // Preço de parceiro (link de pastor) só para exibir; a cobrança é
+  // recalculada no servidor em createPixPurchase.
+  const user = await getCurrentUser();
+  const partner = await resolvePartner(user?.id ?? null);
+  const trimestralPrice = planPriceFor("trimestral", partner);
+  const mensalPrice = planPriceFor("mensal", partner);
+  const trimestralMonthlyEquivalent = formatPrice(trimestralPrice / 3);
 
-export default function PlanosPage() {
   return (
     <>
       <AppHeader backHref="/" />
@@ -26,10 +34,10 @@ export default function PlanosPage() {
         </span>
         <div>
           <p className="text-3xl font-bold text-foreground">
-            R${formatPrice(PLANS.trimestral.price)}
+            R${formatPrice(trimestralPrice)}
             <span className="text-base font-medium text-muted"> / {PLANS.trimestral.days} dias</span>
           </p>
-          <p className="text-sm text-muted">Equivale a R${TRIMESTRAL_MONTHLY_EQUIVALENT}/mês</p>
+          <p className="text-sm text-muted">Equivale a R${trimestralMonthlyEquivalent}/mês</p>
         </div>
 
         <Link
@@ -43,7 +51,7 @@ export default function PlanosPage() {
       <div className="flex flex-col gap-4 rounded-2xl border border-card-border bg-card p-6 shadow-sm">
         <div>
           <p className="text-3xl font-bold text-foreground">
-            R${formatPrice(PLANS.mensal.price)}
+            R${formatPrice(mensalPrice)}
             <span className="text-base font-medium text-muted"> / {PLANS.mensal.days} dias</span>
           </p>
           <p className="text-sm text-muted">Sem compromisso, cancele quando quiser</p>

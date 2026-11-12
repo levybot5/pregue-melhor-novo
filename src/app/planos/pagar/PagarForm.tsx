@@ -100,7 +100,7 @@ function formatCpf(value: string): string {
   return value.replace(/\D/g, "").slice(0, 11);
 }
 
-export function PagarForm({ planId }: { planId: PlanId }) {
+export function PagarForm({ planId, planPrice }: { planId: PlanId; planPrice: number }) {
   const router = useRouter();
   const [step, setStep] = useState<Step>("form");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -113,7 +113,7 @@ export function PagarForm({ planId }: { planId: PlanId }) {
 
   const plan = PLANS[planId];
   const total =
-    Math.round((plan.price + (includeKit ? KIT_PRICE : 0) + (includeEbook ? EBOOK_PRICE : 0)) * 100) /
+    Math.round((planPrice + (includeKit ? KIT_PRICE : 0) + (includeEbook ? EBOOK_PRICE : 0)) * 100) /
     100;
 
   const [purchaseId, setPurchaseId] = useState<string | null>(null);
@@ -316,7 +316,7 @@ export function PagarForm({ planId }: { planId: PlanId }) {
           Plano {plan.label}
         </span>
         <p className="text-3xl font-bold text-foreground">
-          R${plan.price.toFixed(2).replace(".", ",")}
+          R${planPrice.toFixed(2).replace(".", ",")}
           <span className="text-base font-medium text-muted"> / {plan.days} dias</span>
         </p>
         <p className="text-muted">Pagamento único via Pix — {plan.days} dias de acesso.</p>
