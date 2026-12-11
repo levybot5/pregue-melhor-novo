@@ -34,6 +34,33 @@ export function isBibleReaderVersion(value: string): value is BibleReaderVersion
   return (bibleReaderVersions as readonly string[]).includes(value);
 }
 
+export type VerseRef = { book: string; chapter: number; verse: number };
+
+// Busca vários versículos soltos de uma vez (ex.: um por evento da
+// Linha do Tempo do Mapa da Bíblia), sempre na ACF. Devolve um mapa
+// "livro.capitulo.versiculo" → texto; versículo não encontrado
+// simplesmente não aparece no mapa.
+export async function getVersesByRefs(refs: VerseRef[]): Promise<Map<string, string>> {
+  const result = new Map<string, string>();
+  if (refs.length === 0) return result;
+
+  const supabase = await getSupabaseServerClient();
+  const filter = refs
+    .map((r) => `and(book.eq.${r.book},chapter.eq.${r.chapter},verse.eq.${r.verse})`)
+    .join(",");
+  const { data, error } = await supabase
+    .from("bible_verses")
+    .select("book, chapter, verse, text")
+    .eq("version", DEFAULT_BIBLE_VERSION)
+    .or(filter);
+  if (error) throw error;
+
+  for (const row of data ?? []) {
+    result.set(`${row.book}.${row.chapter}.${row.verse}`, row.text as string);
+  }
+  return result;
+}
+
 // Texto já importado pra bible_verses (scripts/import-bible.mjs e
 // import-bible-livre.mjs) — nenhuma chamada externa acontece aqui, só
 // leitura do banco.

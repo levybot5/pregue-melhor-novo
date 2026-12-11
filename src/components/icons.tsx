@@ -306,3 +306,13 @@ export function FlameIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+// Mapa da Bíblia (Home e hub /mapa-biblia).
+export function MapIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z" />
+      <path d="M9 4v14M15 6v14" />
+    </svg>
+  );
+}

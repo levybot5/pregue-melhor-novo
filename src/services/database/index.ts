@@ -31,6 +31,7 @@ export type { FavoriteContentType } from "./favorites";
 
 export {
   getChapterVerses,
+  getVersesByRefs,
   recordChapterRead,
   getContinueReading,
   getReadingStreak,
@@ -41,7 +42,7 @@ export {
   BIBLE_READER_VERSION_LABELS,
   isBibleReaderVersion,
 } from "./bible";
-export type { BibleVerse, BibleContinueReading, BibleReaderVersion } from "./bible";
+export type { BibleVerse, BibleContinueReading, BibleReaderVersion, VerseRef } from "./bible";
 
 export { listNotes, listAllNotes, getNote, upsertNote, deleteNote } from "./bible-notes";
 export type { BibleNote } from "./bible-notes";

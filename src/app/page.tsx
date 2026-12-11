@@ -16,6 +16,7 @@ import {
   SearchIcon,
   ChalkboardIcon,
   PencilIcon,
+  MapIcon,
 } from "@/components/icons";
 import { getCurrentUser } from "@/services/auth";
 import { getProfile } from "@/services/database";
@@ -232,6 +233,12 @@ export default async function Home() {
               description="Leia a Bíblia inteira, com explicação por versículo."
               icon={<OpenBookIcon />}
               coverImage="/home/biblia-guiada.jpg"
+            />
+            <ToolCoverCard
+              href="/mapa-biblia"
+              title="Mapa da Bíblia"
+              description="Linha do tempo, livros, personagens e viagens de Paulo."
+              icon={<MapIcon />}
             />
             <ToolCoverCard
               href="/anotacoes"
