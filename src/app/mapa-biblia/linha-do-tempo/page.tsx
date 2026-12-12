@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { AppHeader } from "@/components/AppHeader";
 import { BottomNav } from "@/components/home/BottomNav";
@@ -19,8 +20,8 @@ export default function LinhaDoTempoPage() {
             Linha do Tempo Bíblica
           </h1>
           <p className="text-muted">
-            A história da Bíblia em ordem, da Criação à nova criação. Toque em um evento para
-            estudar a história completa.
+            A história da Bíblia em ordem, da Criação à nova criação. Toque em
+            um evento para estudar a história completa.
           </p>
         </header>
 
@@ -48,9 +49,15 @@ export default function LinhaDoTempoPage() {
           if (events.length === 0) return null;
 
           return (
-            <section key={era.id} id={era.id} className="flex scroll-mt-4 flex-col gap-3">
+            <section
+              key={era.id}
+              id={era.id}
+              className="flex scroll-mt-4 flex-col gap-3"
+            >
               <div className="flex items-baseline justify-between gap-3 border-b border-card-border pb-2">
-                <h2 className="text-lg font-bold text-foreground">{era.title}</h2>
+                <h2 className="text-lg font-bold text-foreground">
+                  {era.title}
+                </h2>
                 <span className="text-xs font-semibold uppercase tracking-wide text-accent">
                   {era.span}
                 </span>
@@ -65,21 +72,41 @@ export default function LinhaDoTempoPage() {
                     />
                     <Link
                       href={`/mapa-biblia/linha-do-tempo/${event.id}`}
-                      className="flex flex-col gap-2 rounded-2xl border border-card-border bg-card p-4 shadow-sm transition-colors hover:border-accent/60"
+                      className="flex overflow-hidden rounded-2xl border border-card-border bg-card shadow-sm transition-colors hover:border-accent/60"
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex flex-col gap-0.5">
-                          <h3 className="text-base font-bold text-foreground">{event.title}</h3>
-                          <span className="text-xs font-semibold text-accent">{event.date}</span>
+                      <div className="relative w-28 shrink-0 sm:w-44">
+                        <Image
+                          src={`/mapa/linha-do-tempo/${event.id}.webp`}
+                          alt=""
+                          fill
+                          sizes="(min-width: 640px) 176px, 112px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex flex-col gap-0.5">
+                            <h3 className="text-base font-bold text-foreground">
+                              {event.title}
+                            </h3>
+                            <span className="text-xs font-semibold text-accent">
+                              {event.date}
+                            </span>
+                          </div>
+                          <span className="text-lg font-bold tabular-nums text-muted/60">
+                            {String(positionById.get(event.id) ?? 0).padStart(
+                              2,
+                              "0",
+                            )}
+                          </span>
                         </div>
-                        <span className="text-lg font-bold tabular-nums text-muted/60">
-                          {String(positionById.get(event.id) ?? 0).padStart(2, "0")}
+                        <p className="text-sm leading-relaxed text-foreground">
+                          {event.summary}
+                        </p>
+                        <span className="text-sm font-semibold text-primary">
+                          Ler a história completa →
                         </span>
                       </div>
-                      <p className="text-sm leading-relaxed text-foreground">{event.summary}</p>
-                      <span className="text-sm font-semibold text-primary">
-                        Ler a história completa →
-                      </span>
                     </Link>
                   </li>
                 ))}

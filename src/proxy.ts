@@ -190,9 +190,11 @@ export const config = {
     // e por isso nunca tocava — nem manualmente, nem em autoplay).
     // "images/" pelo mesmo motivo: imagens promocionais da página de
     // oferta (public/images/).
+    // "mapa/" pelo mesmo motivo: ilustrações do Mapa da Bíblia
+    // (public/mapa/), passadas pelo otimizador de imagem do Next.
     // "google<hash>.html" pelo mesmo motivo: arquivo de verificação de
     // domínio do Google Search Console (exigido pela verificação de marca
     // do login com Google), buscado sem sessão.
-    "/((?!_next/static|_next/image|favicon.ico|icon$|icon-192|icon-512|apple-icon|manifest.webmanifest|sw.js|brand/|home/|videos/|images/|google[a-z0-9]+\\.html$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon$|icon-192|icon-512|apple-icon|manifest.webmanifest|sw.js|brand/|home/|videos/|images/|mapa/|google[a-z0-9]+\\.html$).*)",
   ],
 };

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppHeader } from "@/components/AppHeader";
@@ -37,6 +38,17 @@ export default async function TimelineEventPage({
     <>
       <AppHeader backHref="/mapa-biblia/linha-do-tempo" />
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 pb-[calc(4.5rem+env(safe-area-inset-bottom))] pt-6 lg:max-w-2xl lg:pb-10">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-card-border">
+          <Image
+            src={`/mapa/linha-do-tempo/${event.id}.webp`}
+            alt={event.title}
+            fill
+            priority
+            sizes="(min-width: 1024px) 672px, 100vw"
+            className="object-cover"
+          />
+        </div>
+
         <header className="flex flex-col gap-2">
           <span className="text-xs font-semibold uppercase tracking-wide text-accent">
             {String(index + 1).padStart(2, "0")} · {era?.title} · {event.date}
