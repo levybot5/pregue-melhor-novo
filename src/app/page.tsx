@@ -239,6 +239,7 @@ export default async function Home() {
               title="Mapa da Bíblia"
               description="Linha do tempo, livros, personagens e viagens de Paulo."
               icon={<MapIcon />}
+              coverImage="/home/mapa-biblia.webp"
             />
             <ToolCoverCard
               href="/anotacoes"

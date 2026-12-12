@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AppHeader } from "@/components/AppHeader";
@@ -94,12 +95,25 @@ export default function MapaBibliaPage() {
     <>
       <AppHeader backHref="/" />
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 pb-[calc(4.5rem+env(safe-area-inset-bottom))] pt-6 lg:max-w-3xl lg:pb-10">
-        <header className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">Mapa da Bíblia</h1>
-          <p className="text-muted">
-            Entenda a Bíblia de forma visual: a história em ordem, os livros, as pessoas e os
-            lugares.
-          </p>
+        <header className="relative overflow-hidden rounded-2xl bg-header">
+          <div className="relative aspect-[16/9] w-full">
+            <Image
+              src="/home/mapa-biblia.webp"
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 768px, 100vw"
+              className="object-cover object-[center_45%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+          </div>
+          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4">
+            <h1 className="text-2xl font-bold tracking-tight text-white">Mapa da Bíblia</h1>
+            <p className="text-sm text-white/80">
+              Entenda a Bíblia de forma visual: a história em ordem, os livros, as pessoas e os
+              lugares.
+            </p>
+          </div>
         </header>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
