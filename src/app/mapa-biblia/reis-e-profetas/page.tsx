@@ -4,16 +4,14 @@ import { BottomNav } from "@/components/home/BottomNav";
 import {
   ListHeader,
   MAIN_LIST_CLASS,
+  NotesCard,
   SectionChips,
+  StudyCard,
   StudyImage,
+  StudyText,
 } from "@/components/bible-map/study-parts";
-import { KINGDOMS, PROPHET_GROUPS, type KingVerdict } from "@/lib/bible-map/kings-data";
-
-const VERDICTS: Record<KingVerdict, { label: string; className: string }> = {
-  fiel: { label: "Fiel", className: "bg-emerald-700 text-white" },
-  misto: { label: "Misto", className: "bg-amber-700 text-white" },
-  infiel: { label: "Infiel", className: "bg-red-800 text-white" },
-};
+import { KINGDOMS, PROPHET_GROUPS } from "@/lib/bible-map/kings-data";
+import { EMPIRES, GODS, JUDGMENT_NOTE, KINGS_CONTEXT } from "@/lib/bible-map/kings-panorama";
 
 // Profetas e Reis: todos os reis em ordem, com a avaliação que a própria
 // Bíblia faz, e os profetas por época. O estudo inteiro cabe nesta página.
@@ -28,11 +26,24 @@ export default function ReisEProfetasPage() {
         </ListHeader>
         <SectionChips
           label="Seções"
-          items={[...KINGDOMS, { id: "profetas", title: "Profetas" }]}
+          items={[{ id: "panorama", title: "Panorama" }, ...KINGDOMS, { id: "profetas", title: "Profetas" }]}
         />
         <p className="text-xs text-muted">
           Datas aproximadas. Alguns reinados se sobrepõem porque pai e filho governaram juntos.
         </p>
+
+        <section id="panorama" className="flex scroll-mt-4 flex-col gap-4">
+          <StudyText title="O mundo dos reis" paragraphs={KINGS_CONTEXT} />
+          <NotesCard
+            title="Os deuses que disputavam o povo"
+            intro="Quem eram os ídolos citados em Reis e por que atraíam tanta gente."
+            notes={GODS}
+          />
+          <NotesCard title="Os impérios ao redor" notes={EMPIRES} />
+          <StudyCard title="Como a Bíblia avalia cada rei">
+            <p className="leading-relaxed text-foreground">{JUDGMENT_NOTE}</p>
+          </StudyCard>
+        </section>
 
         {KINGDOMS.map((kingdom, kingdomIndex) => (
           <section key={kingdom.id} id={kingdom.id} className="flex scroll-mt-4 flex-col gap-4">
@@ -54,20 +65,22 @@ export default function ReisEProfetasPage() {
                   key={king.name}
                   className="flex flex-col gap-1.5 rounded-2xl border border-card-border bg-card p-4"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex flex-col gap-0.5">
-                      <h3 className="text-base font-bold text-foreground">
-                        {i + 1}. {king.name}
-                      </h3>
-                      <span className="text-xs font-semibold text-accent">{king.date}</span>
-                    </div>
-                    <span
-                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${VERDICTS[king.verdict].className}`}
-                    >
-                      {VERDICTS[king.verdict].label}
-                    </span>
+                  <div className="flex flex-col gap-0.5">
+                    <h3 className="text-base font-bold text-foreground">
+                      {i + 1}. {king.name}
+                    </h3>
+                    <span className="text-xs font-semibold text-accent">{king.date}</span>
                   </div>
                   <p className="text-sm leading-relaxed text-foreground">{king.text}</p>
+                  <p className="border-l-2 border-accent pl-3 text-sm leading-relaxed text-foreground">
+                    <span className="font-semibold">A avaliação da Bíblia:</span> {king.judgment}
+                  </p>
+                  {king.hidden && (
+                    <p className="text-sm leading-relaxed text-foreground">
+                      <span className="font-semibold">O que pouca gente percebe:</span>{" "}
+                      {king.hidden}
+                    </p>
+                  )}
                   {king.prophets && (
                     <p className="text-sm text-muted">
                       <span className="font-semibold text-foreground">Profetas da época:</span>{" "}

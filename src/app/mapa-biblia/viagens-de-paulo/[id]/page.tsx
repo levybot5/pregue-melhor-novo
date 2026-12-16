@@ -5,14 +5,16 @@ import {
   BulletList,
   KeyVerse,
   MAIN_STUDY_CLASS,
+  NotesCard,
   PreviousNext,
   StudyCard,
   StudyHeader,
   StudyImage,
+  StudyLinkCard,
   StudyText,
 } from "@/components/bible-map/study-parts";
 import { BottomNav } from "@/components/home/BottomNav";
-import { JOURNEYS } from "@/lib/bible-map/journeys-data";
+import { JOURNEYS, stopCity } from "@/lib/bible-map/journeys-data";
 
 const navItem = (index: number) => {
   const journey = JOURNEYS[index];
@@ -35,10 +37,12 @@ export default async function ViagemPage({ params }: { params: Promise<{ id: str
           priority
         />
         <StudyHeader
-          kicker={journey.date}
+          kicker={journey.theme}
           title={journey.title}
           summary={journey.summary}
           facts={[
+            ["Quando", journey.date],
+            ["Distância aproximada", journey.distance.replace(/^cerca de /, "")],
             ["Onde está na Bíblia", journey.passage],
             ["Companheiros", journey.companions],
           ]}
@@ -47,28 +51,31 @@ export default async function ViagemPage({ params }: { params: Promise<{ id: str
           <h2 className="text-lg font-bold text-foreground">O mapa da viagem</h2>
           <JourneyMap journey={journey} />
           <p className="text-xs text-muted">
-            Os números seguem as paradas abaixo. O traçado entre elas é aproximado.
+            Toque em uma cidade para abrir o estudo dela. O traçado entre as paradas é aproximado.
           </p>
+        </section>
+        <StudyText title="Por que esta viagem aconteceu" paragraphs={journey.background} />
+        <StudyText title="A história" paragraphs={journey.story} />
+        <KeyVerse verse={journey.verse} />
+        <section className="flex flex-col gap-3">
+          <h2 className="text-lg font-bold text-foreground">Cidade por cidade</h2>
           <ol className="flex flex-col gap-3">
             {journey.stops.map((stop, i) => (
-              <li key={stop.place} className="flex gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-800 text-sm font-bold text-white">
-                  {i + 1}
-                </span>
-                <div className="flex flex-col gap-0.5">
-                  <h3 className="font-bold text-foreground">{stop.place}</h3>
-                  <span className="text-xs font-semibold text-accent">{stop.passage}</span>
-                  <p className="text-sm leading-relaxed text-foreground">{stop.text}</p>
-                </div>
+              <li key={stop.city} className="grid">
+                <StudyLinkCard
+                  href={`/mapa-biblia/viagens-de-paulo/${journey.id}/${stop.city}`}
+                  image={`/mapa/cidades/${stop.city}.webp`}
+                  title={`${i + 1}. ${stopCity(stop).name}`}
+                  kicker={stop.passage}
+                  summary={stop.text}
+                  cta="Conhecer a cidade →"
+                />
               </li>
             ))}
           </ol>
         </section>
-        <StudyText title="A história" paragraphs={journey.story} />
-        <KeyVerse verse={journey.verse} />
-        <StudyCard title="Cartas desta época">
-          <p className="leading-relaxed text-foreground">{journey.letters}</p>
-        </StudyCard>
+        <NotesCard title="O que pouca gente percebe" notes={journey.hidden} />
+        <StudyText title={journey.aftermath.title} paragraphs={journey.aftermath.paragraphs} />
         <StudyCard title="O que aprendemos">
           <BulletList items={journey.lessons} />
         </StudyCard>

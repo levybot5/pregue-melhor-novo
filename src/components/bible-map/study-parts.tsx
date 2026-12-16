@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getVersesByRefs } from "@/services/database";
-import type { MapVerse } from "@/lib/bible-map/types";
+import type { MapVerse, Panorama, StudyNote } from "@/lib/bible-map/types";
 
 // Peças comuns das páginas de estudo do Mapa da Bíblia (livros,
 // personagens, reis e viagens), no mesmo visual da Linha do Tempo.
@@ -124,6 +124,41 @@ export function BulletList({ items }: { items: string[] }) {
         <li key={item}>{item}</li>
       ))}
     </ul>
+  );
+}
+
+// Lista de [título, explicação], usada em lados ocultos e símbolos.
+export function NotesCard({
+  title,
+  intro,
+  notes,
+}: {
+  title: string;
+  intro?: string;
+  notes: StudyNote[];
+}) {
+  return (
+    <StudyCard title={title}>
+      {intro && <p className="text-sm text-muted">{intro}</p>}
+      <ul className="flex flex-col divide-y divide-card-border">
+        {notes.map(([name, text]) => (
+          <li key={name} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
+            <h3 className="font-bold text-foreground">{name}</h3>
+            <p className="leading-relaxed text-foreground">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </StudyCard>
+  );
+}
+
+// Lados ocultos e símbolos de um livro ou personagem.
+export function PanoramaNotes({ panorama }: { panorama: Panorama }) {
+  return (
+    <>
+      <NotesCard title="O que pouca gente percebe" notes={panorama.hidden} />
+      <NotesCard title="Símbolos e o que significam" notes={panorama.symbols} />
+    </>
   );
 }
 
