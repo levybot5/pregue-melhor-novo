@@ -42,7 +42,7 @@ const TOOLS: MapTool[] = [
   {
     title: "Mapa dos Livros",
     description: "Os 66 livros organizados, com o resumo de cada um.",
-    href: null,
+    href: "/mapa-biblia/livros",
     color: "bg-emerald-600",
     icon: (
       <svg {...svgProps}>
@@ -54,7 +54,7 @@ const TOOLS: MapTool[] = [
   {
     title: "Personagens Bíblicos",
     description: "Quem foram as principais figuras da Bíblia.",
-    href: null,
+    href: "/mapa-biblia/personagens",
     color: "bg-violet-600",
     icon: (
       <svg {...svgProps}>
@@ -68,7 +68,7 @@ const TOOLS: MapTool[] = [
   {
     title: "Profetas e Reis",
     description: "Os líderes de Israel e Judá e os profetas de cada época.",
-    href: null,
+    href: "/mapa-biblia/reis-e-profetas",
     color: "bg-amber-500",
     icon: (
       <svg {...svgProps}>
@@ -79,7 +79,7 @@ const TOOLS: MapTool[] = [
   {
     title: "Viagens de Paulo",
     description: "As jornadas missionárias do apóstolo e suas cartas.",
-    href: null,
+    href: "/mapa-biblia/viagens-de-paulo",
     color: "bg-rose-600",
     icon: (
       <svg {...svgProps}>
