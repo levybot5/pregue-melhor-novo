@@ -4,14 +4,13 @@ import { BottomNav } from "@/components/home/BottomNav";
 import {
   ListHeader,
   MAIN_LIST_CLASS,
-  NotesCard,
   SectionChips,
   StudyCard,
   StudyImage,
-  StudyText,
+  Teachings,
 } from "@/components/bible-map/study-parts";
 import { KINGDOMS, PROPHET_GROUPS } from "@/lib/bible-map/kings-data";
-import { EMPIRES, GODS, JUDGMENT_NOTE, KINGS_CONTEXT } from "@/lib/bible-map/kings-panorama";
+import { JUDGMENT_NOTE, KINGS_TEACHINGS } from "@/lib/bible-map/kings-panorama";
 
 // Profetas e Reis: todos os reis em ordem, com a avaliação que a própria
 // Bíblia faz, e os profetas por época. O estudo inteiro cabe nesta página.
@@ -26,20 +25,14 @@ export default function ReisEProfetasPage() {
         </ListHeader>
         <SectionChips
           label="Seções"
-          items={[{ id: "panorama", title: "Panorama" }, ...KINGDOMS, { id: "profetas", title: "Profetas" }]}
+          items={[{ id: "ensinamentos", title: "Ensinamentos" }, ...KINGDOMS, { id: "profetas", title: "Profetas" }]}
         />
         <p className="text-xs text-muted">
           Datas aproximadas. Alguns reinados se sobrepõem porque pai e filho governaram juntos.
         </p>
 
-        <section id="panorama" className="flex scroll-mt-4 flex-col gap-4">
-          <StudyText title="O mundo dos reis" paragraphs={KINGS_CONTEXT} />
-          <NotesCard
-            title="Os deuses que disputavam o povo"
-            intro="Quem eram os ídolos citados em Reis e por que atraíam tanta gente."
-            notes={GODS}
-          />
-          <NotesCard title="Os impérios ao redor" notes={EMPIRES} />
+        <section id="ensinamentos" className="flex scroll-mt-4 flex-col gap-4">
+          <Teachings teachings={KINGS_TEACHINGS} />
           <StudyCard title="Como a Bíblia avalia cada rei">
             <p className="leading-relaxed text-foreground">{JUDGMENT_NOTE}</p>
           </StudyCard>
@@ -75,10 +68,9 @@ export default function ReisEProfetasPage() {
                   <p className="border-l-2 border-accent pl-3 text-sm leading-relaxed text-foreground">
                     <span className="font-semibold">A avaliação da Bíblia:</span> {king.judgment}
                   </p>
-                  {king.hidden && (
-                    <p className="text-sm leading-relaxed text-foreground">
-                      <span className="font-semibold">O que pouca gente percebe:</span>{" "}
-                      {king.hidden}
+                  {king.wisdom && (
+                    <p className="rounded-xl bg-accent-soft p-3 leading-relaxed text-foreground">
+                      <span className="font-bold">Sabedoria:</span> {king.wisdom}
                     </p>
                   )}
                   {king.prophets && (

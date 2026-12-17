@@ -3,17 +3,17 @@ import { AppHeader } from "@/components/AppHeader";
 import { JourneyMap } from "@/components/bible-map/JourneyMap";
 import {
   MAIN_STUDY_CLASS,
-  NotesCard,
   PreviousNext,
-  StudyCard,
   StudyHeader,
   StudyImage,
   StudyText,
+  Teachings,
 } from "@/components/bible-map/study-parts";
 import { BottomNav } from "@/components/home/BottomNav";
 import { JOURNEYS, stopCity } from "@/lib/bible-map/journeys-data";
+import { STOP_TEACHINGS } from "@/lib/bible-map/teachings-journeys";
 
-// Uma parada de uma viagem: como era a cidade e o que aconteceu ali.
+// Uma parada de uma viagem: o que aconteceu ali e o que ensina.
 export default async function CidadePage({
   params,
 }: {
@@ -50,16 +50,8 @@ export default async function CidadePage({
             ["Hoje", city.today],
           ]}
         />
-        <StudyText title="A cidade naquele tempo" paragraphs={city.city} />
-        <StudyCard title="No que o povo acreditava">
-          <p className="leading-relaxed text-foreground">{city.religion}</p>
-        </StudyCard>
         <StudyText title="O que aconteceu aqui" paragraphs={stop.story} />
-        <NotesCard title="O que pouca gente percebe" notes={stop.hidden} />
-        <NotesCard title="Símbolos e o que significam" notes={city.symbols} />
-        <StudyCard title="Para levar">
-          <p className="leading-relaxed text-foreground">{stop.lesson}</p>
-        </StudyCard>
+        <Teachings teachings={STOP_TEACHINGS[journey.id][stop.city]} />
         <section className="flex flex-col gap-3">
           <h2 className="text-lg font-bold text-foreground">Onde fica</h2>
           <JourneyMap journey={journey} current={stop.city} />

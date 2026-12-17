@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getVersesByRefs } from "@/services/database";
-import type { MapVerse, Panorama, StudyNote } from "@/lib/bible-map/types";
+import type { MapVerse, Teaching } from "@/lib/bible-map/types";
 
 // Peças comuns das páginas de estudo do Mapa da Bíblia (livros,
 // personagens, reis e viagens), no mesmo visual da Linha do Tempo.
@@ -127,38 +127,40 @@ export function BulletList({ items }: { items: string[] }) {
   );
 }
 
-// Lista de [título, explicação], usada em lados ocultos e símbolos.
-export function NotesCard({
-  title,
-  intro,
-  notes,
-}: {
-  title: string;
-  intro?: string;
-  notes: StudyNote[];
-}) {
+// Ensinamentos: a cena contada, o que ela simboliza e a sabedoria.
+export function Teachings({ teachings }: { teachings: Teaching[] }) {
   return (
-    <StudyCard title={title}>
-      {intro && <p className="text-sm text-muted">{intro}</p>}
-      <ul className="flex flex-col divide-y divide-card-border">
-        {notes.map(([name, text]) => (
-          <li key={name} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
-            <h3 className="font-bold text-foreground">{name}</h3>
-            <p className="leading-relaxed text-foreground">{text}</p>
-          </li>
-        ))}
-      </ul>
-    </StudyCard>
+    <section className="flex flex-col gap-4">
+      <h2 className="text-lg font-bold text-foreground">
+        {teachings.length === 1 ? "O ensinamento" : "Os ensinamentos"}
+      </h2>
+      {teachings.map(([title, reference, scene, symbol, wisdom]) => (
+        <article
+          key={title}
+          className="flex flex-col gap-4 rounded-2xl border border-card-border bg-card p-4"
+        >
+          <header className="flex flex-col gap-0.5">
+            <h3 className="text-lg font-bold leading-snug text-foreground">{title}</h3>
+            <span className="text-sm text-muted">{reference}</span>
+          </header>
+          <TeachingPart label="A cena" text={scene} />
+          <TeachingPart label="O que isso simboliza" text={symbol} />
+          <div className="flex flex-col gap-1 rounded-xl bg-accent-soft p-4">
+            <h4 className="text-sm font-bold text-foreground">Sabedoria</h4>
+            <p className="text-lg font-medium leading-relaxed text-foreground">{wisdom}</p>
+          </div>
+        </article>
+      ))}
+    </section>
   );
 }
 
-// Lados ocultos e símbolos de um livro ou personagem.
-export function PanoramaNotes({ panorama }: { panorama: Panorama }) {
+function TeachingPart({ label, text }: { label: string; text: string }) {
   return (
-    <>
-      <NotesCard title="O que pouca gente percebe" notes={panorama.hidden} />
-      <NotesCard title="Símbolos e o que significam" notes={panorama.symbols} />
-    </>
+    <div className="flex flex-col gap-1">
+      <h4 className="text-sm font-bold text-accent">{label}</h4>
+      <p className="leading-relaxed text-foreground">{text}</p>
+    </div>
   );
 }
 

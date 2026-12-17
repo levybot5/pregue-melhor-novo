@@ -1,5 +1,5 @@
 import { CITIES, type City } from "./cities-data";
-import type { MapVerse, StudyNote } from "./types";
+import type { MapVerse } from "./types";
 
 // Viagens de Paulo (Mapa da Bíblia). Texto autoral do Pregue Melhor;
 // datas aproximadas. A rota segue os lugares citados em Atos; o traçado
@@ -12,8 +12,6 @@ export type JourneyStop = {
   text: string;
   // O que aconteceu ali nesta viagem.
   story: string[];
-  hidden: StudyNote[];
-  lesson: string;
   // Onde o nome fica em relação ao número no mapa.
   label?: "left" | "right" | "top" | "bottom";
   // Desloca o número no mapa quando duas cidades ficam muito próximas.
@@ -38,7 +36,6 @@ export type Journey = {
   stops: JourneyStop[];
   // Volta para casa depois da última parada, só no traçado.
   returnPath?: [number, number][];
-  hidden: StudyNote[];
   aftermath: { title: string; paragraphs: string[] };
   lessons: string[];
   verse: MapVerse;
@@ -87,11 +84,6 @@ export const JOURNEYS: Journey[] = [
           "Cinco profetas e mestres lideravam a igreja. Enquanto serviam ao Senhor e jejuavam, veio a direção do Espírito Santo: separar Barnabé e Saulo. Não houve detalhes, nem rota, nem prazo.",
           "A igreja jejuou, orou, impôs as mãos e os deixou ir. O gesto dizia: vocês vão em nosso lugar, e nós vamos com vocês.",
         ],
-        hidden: [
-          ["Antioquia enviou quem mais faria falta", "Os dois tinham ensinado ali por um ano inteiro (Atos 11:26). A igreja perdeu os seus principais mestres para que outros ouvissem."],
-          ["Manaém, o colega de infância de Herodes", "Um dos líderes tinha sido criado com Herodes Antipas, o que mandou matar João Batista. Os dois cresceram na mesma casa e terminaram em lados opostos."],
-        ],
-        lesson: "A missão começa quando uma igreja ama mais o que Deus quer do que o próprio conforto.",
       },
       {
         city: "salamina",
@@ -102,10 +94,6 @@ export const JOURNEYS: Journey[] = [
           "Desembarcaram depois de uma travessia de cerca de duzentos quilômetros e foram direto às sinagogas. Esse seria o método de Paulo em quase todas as cidades: começar por quem já conhecia as Escrituras e esperava o Messias.",
           "João Marcos estava com eles como auxiliar. Lucas não registra nenhum resultado em Salamina. Nem toda parada tem uma história de vitória para contar.",
         ],
-        hidden: [
-          ["A sinagoga era também a porta dos gentios", "Nela se reuniam os tementes a Deus: gente de outras nações que admirava a fé judaica, mas não tinha se convertido por completo. Muitos dos primeiros cristãos gentios saíram desse grupo."],
-        ],
-        lesson: "Servir onde somos conhecidos pode ser o primeiro passo para ir aonde ninguém nos conhece.",
       },
       {
         city: "pafos",
@@ -116,11 +104,6 @@ export const JOURNEYS: Journey[] = [
           "O governador romano, descrito como homem prudente, quis ouvir a Palavra. Elimas, o seu conselheiro, tentou afastá-lo da fé. Paulo, cheio do Espírito, anunciou que ele ficaria cego por algum tempo.",
           "A escuridão caiu sobre o mágico, e o procônsul creu. Lucas faz questão de dizer o que mais o impressionou: a doutrina do Senhor, e não só o milagre.",
         ],
-        hidden: [
-          ["O nome do mágico era Barjesus", "Quer dizer filho de Jesus, um nome comum. Paulo responde chamando-o de filho do diabo. O nome dizia uma coisa, e a vida, outra."],
-          ["A ordem dos nomes muda", "Antes de Pafos, Barnabé vem primeiro. Depois, Paulo. Barnabé aceitou ficar menor ao lado de quem ele mesmo tinha trazido."],
-        ],
-        lesson: "Quem vive de influência costuma ser o primeiro a se sentir ameaçado pela verdade.",
       },
       {
         city: "perge",
@@ -131,10 +114,6 @@ export const JOURNEYS: Journey[] = [
           "Lucas conta a saída de Marcos em meia frase, sem explicar. Mais tarde saberemos que Paulo considerou aquilo um abandono (Atos 15:38).",
           "Os dois que ficaram encararam a subida das montanhas. Paulo diz aos gálatas que lhes pregou por causa de uma fraqueza da carne (Gálatas 4:13). Alguns estudiosos imaginam que ele adoeceu nesse litoral úmido e procurou o ar mais seco das alturas.",
         ],
-        hidden: [
-          ["O desistente escreveu um Evangelho", "Segundo a tradição, este João Marcos é o autor do Evangelho de Marcos. Barnabé deu a ele uma segunda chance, como tinha dado a Paulo."],
-        ],
-        lesson: "Uma desistência conta um capítulo, e não a história inteira de alguém.",
       },
       {
         city: "antioquia-da-pisidia",
@@ -145,11 +124,6 @@ export const JOURNEYS: Journey[] = [
           "No sábado, depois da leitura da Lei e dos Profetas, convidaram os visitantes a falar. Paulo contou a história de Israel, do Egito até Davi, e chegou a Jesus: morto, sepultado e ressuscitado. Por Ele se anuncia o perdão que a Lei não conseguia dar.",
           "No sábado seguinte, quase toda a cidade apareceu. A inveja falou mais alto, e vieram os insultos. Paulo e Barnabé declararam que se voltariam para os gentios, que se alegraram. Foram expulsos, mas a Palavra já tinha corrido pela região.",
         ],
-        hidden: [
-          ["A semente de Romanos", "A frase sobre ser justificado de tudo o que a Lei não pôde justificar (Atos 13:39) aparece aqui cerca de dez anos antes da carta aos Romanos."],
-          ["Mulheres influentes contra eles", "Os adversários usaram mulheres religiosas e de posição para pressionar as autoridades (Atos 13:50). A fé mexia com a elite da colônia."],
-        ],
-        lesson: "A mesma mensagem que alegra uns irrita outros. Fidelidade não garante aplauso.",
       },
       {
         city: "iconio",
@@ -160,10 +134,6 @@ export const JOURNEYS: Journey[] = [
           "Falaram de tal modo que uma grande multidão creu, tanto de judeus como de gregos. Mesmo com a oposição, ficaram ali bastante tempo, falando com ousadia.",
           "Quando souberam de um plano para apedrejá-los, saíram. Coragem não é ficar em todo lugar a qualquer preço. Eles sabiam a hora de resistir e a hora de partir.",
         ],
-        hidden: [
-          ["Barnabé também é chamado de apóstolo", "Em 14:4 e 14:14, o título é dado aos dois, e não só a Paulo."],
-        ],
-        lesson: "Recuar de um perigo não é fugir da missão.",
       },
       {
         city: "listra",
@@ -176,12 +146,6 @@ export const JOURNEYS: Journey[] = [
           "Os dois rasgaram as roupas e correram para o meio do povo: somos homens como vocês. Pouco depois, adversários vindos de outras cidades viraram a multidão. Paulo foi apedrejado e arrastado para fora como morto.",
           "Os discípulos o rodearam, ele se levantou e entrou de novo na cidade. No dia seguinte, andou cerca de cem quilômetros até Derbe.",
         ],
-        hidden: [
-          ["Um sermão sem citar a Bíblia", "Para gente que não conhecia as Escrituras, Paulo fala de chuva, colheita e alegria. Ele muda o ponto de partida e mantém o Deus que anuncia."],
-          ["Timóteo pode ter visto tudo", "Ele era de Listra. Paulo lembra que o jovem conhecia as perseguições que sofreu ali (2 Timóteo 3:11). O futuro pastor viu o preço antes de aceitar o convite."],
-          ["As marcas no corpo", "\"Trago no meu corpo as marcas do Senhor Jesus\" (Gálatas 6:17), escreveu às igrejas dessa região. Eles sabiam de onde vinham."],
-        ],
-        lesson: "O aplauso e a pedra podem vir da mesma multidão. Não viva de nenhum dos dois.",
       },
       {
         city: "derbe",
@@ -192,10 +156,6 @@ export const JOURNEYS: Journey[] = [
           "É a única cidade da viagem em que não há registro de perseguição. Muitos se tornaram discípulos.",
           "Dali eles deram meia-volta. Passaram por Listra, Icônio e Antioquia, as cidades que os tinham expulsado, para dizer aos irmãos que por muitas tribulações nos importa entrar no reino de Deus. Em cada igreja, escolheram presbíteros com oração e jejum.",
         ],
-        hidden: [
-          ["Tarso ficava logo ali", "Paulo podia ter ido descansar em casa, por uma passagem nas montanhas. Escolheu rever quem tinha acabado de crer."],
-        ],
-        lesson: "Evangelizar é chegar. Pastorear é voltar.",
       },
       {
         city: "atalia",
@@ -208,18 +168,9 @@ export const JOURNEYS: Journey[] = [
           "Pregaram em Perge, onde na ida não há registro de pregação, e desceram até o porto. Navegaram para Antioquia, de onde tinham sido entregues à graça de Deus.",
           "Reuniram a igreja e contaram o que Deus tinha feito por meio deles e como tinha aberto aos gentios a porta da fé. O sujeito da frase é Deus, e não os missionários.",
         ],
-        hidden: [
-          ["A viagem abriu uma crise", "Se gentios entravam sem circuncisão, o que fazer com a Lei de Moisés? A pergunta levou ao concílio de Jerusalém, em Atos 15, uma das decisões mais importantes da história da Igreja."],
-        ],
-        lesson: "Quem presta contas lembra a si mesmo de quem foi a obra.",
       },
     ],
     returnPath: [[31.5, 35.9], ANTIOQUIA],
-    hidden: [
-      ["Barnabé, o homem por trás de Paulo", "Ele acreditou em Saulo quando todos tinham medo, foi buscá-lo em Tarso e o deixou crescer. Sem Barnabé, talvez não conhecêssemos Paulo."],
-      ["A viagem foi curta e intensa", "Foram cerca de dois anos, e em Listra ele quase morreu. Muitos anos depois, ainda falava disso."],
-      ["O método não era improviso", "Cidades ligadas por estradas romanas, de onde a notícia se espalhava sozinha para as vilas. Paulo plantava nos centros e confiava nos novos irmãos para o resto."],
-    ],
     aftermath: {
       title: "O que veio depois: o Concílio de Jerusalém",
       paragraphs: [
@@ -264,11 +215,6 @@ export const JOURNEYS: Journey[] = [
           "Paulo propôs a Barnabé visitar de novo os irmãos. Barnabé queria dar outra chance a João Marcos, seu parente. Paulo achava que quem tinha largado a obra não devia ir.",
           "Nenhum dos dois cedeu. Barnabé partiu com Marcos. Paulo escolheu Silas, e os irmãos o recomendaram à graça do Senhor.",
         ],
-        hidden: [
-          ["Uma palavra médica", "Para descrever a briga, Lucas usa o termo grego de onde vem paroxismo, uma crise aguda. Foi sério."],
-          ["Os dois podiam ter razão", "Barnabé pensou na pessoa, e Paulo, na missão. Com o tempo, Marcos foi restaurado, e Paulo pediu por ele na última carta."],
-        ],
-        lesson: "Servos de Deus podem discordar com força sem deixar de ser servos de Deus.",
       },
       {
         city: "derbe",
@@ -280,10 +226,6 @@ export const JOURNEYS: Journey[] = [
           "Desta vez Paulo chega por terra, atravessando os Portões da Cilícia, uma passagem estreita nas montanhas do Tauro, por onde também passou o exército de Alexandre.",
           "Ele leva as decisões do concílio de Jerusalém: os gentios não precisavam se tornar judeus para serem salvos. Era uma notícia de alívio.",
         ],
-        hidden: [
-          ["O caminho passava por Tarso", "A estrada cruzava a cidade onde ele nasceu. Lucas não diz uma palavra sobre a família. Só mais tarde aparece um sobrinho, que salva a vida dele em Jerusalém (Atos 23:16)."],
-        ],
-        lesson: "Boa doutrina fortalece igrejas, e não só debates.",
       },
       {
         city: "listra",
@@ -294,11 +236,6 @@ export const JOURNEYS: Journey[] = [
           "Timóteo tinha bom testemunho dos irmãos. Por causa dos judeus da região, que sabiam que o pai dele era grego, Paulo o circuncidou.",
           "Parece contradição, porque o concílio tinha acabado de dizer que a circuncisão não era necessária para a salvação. Não era por salvação. Era para que Timóteo pudesse entrar nas sinagogas sem escândalo.",
         ],
-        hidden: [
-          ["Com Tito, Paulo fez o contrário", "Em Gálatas 2:3, ele se recusou a circuncidar Tito, porque ali queriam impor como regra de salvação. O mesmo gesto pode ser amor em um caso e traição do evangelho em outro."],
-          ["Da pedra nasceu um filho na fé", "Da cidade onde quase morreu saiu o companheiro mais próximo até o fim."],
-        ],
-        lesson: "Liberdade cristã inclui abrir mão de um direito para alcançar alguém.",
       },
       {
         city: "troade",
@@ -309,11 +246,6 @@ export const JOURNEYS: Journey[] = [
           "Depois de centenas de quilômetros sem permissão para pregar onde queriam, chegaram ao mar. À noite, Paulo teve a visão. O grupo conversou e concluiu que Deus os chamava para lá.",
           "O texto diz \"concluindo\". Houve visão, e houve também conversa e decisão em equipe.",
         ],
-        hidden: [
-          ["O não de Deus não foi explicado", "Lucas não conta como o Espírito impediu. Paulo só entendeu o motivo depois de ver a porta aberta."],
-          ["A Ásia não foi esquecida", "A província que Deus fechou nesta viagem foi onde Paulo ficou três anos na seguinte. Não era nunca, era ainda não."],
-        ],
-        lesson: "Uma porta fechada também pode ser direção.",
       },
       {
         city: "filipos",
@@ -325,12 +257,6 @@ export const JOURNEYS: Journey[] = [
           "Uma jovem escrava que adivinhava os seguia gritando. Quando Paulo expulsou o espírito, os donos perderam a renda e os arrastaram ao tribunal. Foram açoitados com varas e presos com os pés no tronco.",
           "Perto da meia-noite, oravam e cantavam, e os outros presos escutavam. Veio o terremoto. O carcereiro ia se matar, porque pagaria com a vida pela fuga, mas ninguém tinha saído. Naquela noite, ele lavou as feridas deles, e eles batizaram a sua família.",
         ],
-        hidden: [
-          ["Três convertidos que não se sentariam à mesma mesa", "Uma empresária asiática, uma escrava grega e um funcionário romano. Assim nasceu a primeira igreja da Europa de que temos relato."],
-          ["Por que só no dia seguinte ele disse que era romano?", "Açoitar um cidadão sem julgamento era crime. Paulo poderia ter evitado a surra. Ao exigir um pedido público de desculpas, protegeu a igreja que ficava."],
-          ["A escrava dizia a verdade", "Ela anunciava que eles eram servos do Deus altíssimo. Paulo não aceitou propaganda vinda daquela fonte."],
-        ],
-        lesson: "O louvor na prisão não mudou só a noite de Paulo. Mudou a casa do carcereiro.",
       },
       {
         city: "tessalonica",
@@ -342,11 +268,6 @@ export const JOURNEYS: Journey[] = [
           "Paulo argumentou com base nas Escrituras que o Cristo tinha de padecer e ressuscitar. Alguns judeus creram, com muitos gregos e várias mulheres de posição.",
           "Os opositores juntaram desocupados da praça, atacaram a casa de Jasom e gritaram que aqueles homens tinham alvoroçado o mundo. À noite, os irmãos mandaram Paulo e Silas embora.",
         ],
-        hidden: [
-          ["Ele trabalhava à noite", "Paulo lembra que trabalhou noite e dia para não ser pesado a ninguém (1 Tessalonicenses 2:9). Os filipenses, recém-convertidos, já mandavam ajuda (Filipenses 4:16)."],
-          ["O medo que virou carta", "Sem saber se eles tinham resistido, Paulo não aguentou a espera e enviou Timóteo. A resposta gerou 1 Tessalonicenses, provavelmente um dos primeiros textos do Novo Testamento."],
-        ],
-        lesson: "Pouco tempo bem vivido com as pessoas pode gerar uma igreja firme.",
       },
       {
         city: "bereia",
@@ -358,11 +279,6 @@ export const JOURNEYS: Journey[] = [
           "Os judeus de Bereia receberam a Palavra de boa vontade e conferiam todos os dias se era mesmo assim. Muitos creram.",
           "Os adversários vieram de Tessalônica, a uns setenta quilômetros, só para agitar a multidão. Paulo foi levado até o mar. Silas e Timóteo ficaram.",
         ],
-        hidden: [
-          ["Eles conferiam um apóstolo", "Se Paulo podia ser examinado à luz das Escrituras, qualquer pregador pode. Ele não se ofendeu."],
-          ["Um pregador sozinho", "Pela primeira vez na viagem, Paulo segue sem a equipe. É assim que ele chega a Atenas."],
-        ],
-        lesson: "Fé madura escuta com o coração aberto e a Bíblia aberta.",
       },
       {
         city: "atenas",
@@ -375,12 +291,6 @@ export const JOURNEYS: Journey[] = [
           "Alguns o chamaram de paroleiro. Levado ao Areópago, começou por algo que tinha visto: um altar ao Deus desconhecido. Falou do Criador que não mora em templos feitos por mãos e que não está longe de cada um de nós.",
           "Quando falou em ressurreição, uns zombaram, outros adiaram. Alguns creram, entre eles Dionísio, membro do conselho, e uma mulher chamada Dâmaris.",
         ],
-        hidden: [
-          ["Paroleiro era apelido de passarinho", "O termo grego descrevia a ave que cata sementes: alguém que junta restos de ideias alheias."],
-          ["Pensaram que eram dois deuses", "Ouvindo falar de Jesus e de Anastasis, ressurreição em grego, parecem ter entendido um deus e uma deusa (Atos 17:18)."],
-          ["Foi um fracasso?", "Muitos pregam que sim, porque não há carta aos atenienses. Mas Lucas registra convertidos pelo nome e apresenta o discurso como modelo."],
-        ],
-        lesson: "Conheça a cidade antes de falar com ela. Paulo leu os altares antes de abrir a boca.",
       },
       {
         city: "corinto",
@@ -389,15 +299,9 @@ export const JOURNEYS: Journey[] = [
         label: "bottom",
         nudge: [-5, 3],
         story: [
-          "Paulo conheceu Áquila e Priscila, judeus expulsos de Roma pelo imperador Cláudio. Tinham a mesma profissão e foram morar e trabalhar juntos. Quando a sinagoga o rejeitou, ele passou a ensinar na casa ao lado, de Tício Justo. Crispo, o chefe da sinagoga, creu com toda a família.",
+          "Paulo conheceu Áquila e Priscila, judeus expulsos de Roma pelo imperador Cláudio. Tinham a mesma profissão e foram morar e trabalhar juntos. Quando a sinagoga o rejeitou, ele passou a ensinar na casa ao lado, de Justo. Crispo, o chefe da sinagoga, creu com toda a família.",
           "À noite, o Senhor lhe disse em visão: não temas, mas fala. Levado diante do procônsul Gálio, nem precisou se defender: o romano não quis saber de questões da lei judaica.",
         ],
-        hidden: [
-          ["Paulo estava com medo", "Deus só diz \"não temas\" a quem está temendo. O gigante da fé chegou a Corinto abatido e sozinho."],
-          ["Expulsos por causa de Cresto", "O historiador romano Suetônio diz que Cláudio expulsou judeus por tumultos instigados por \"Cresto\". Muitos veem aí uma confusão com Cristo."],
-          ["Priscila vem primeiro", "Na maioria das vezes, o nome dela aparece antes do nome do marido, o que era raro."],
-        ],
-        lesson: "Às vezes Deus responde ao nosso medo com amigos, trabalho e tempo.",
       },
       {
         city: "efeso",
@@ -408,10 +312,6 @@ export const JOURNEYS: Journey[] = [
           "Paulo falou na sinagoga, e pediram que ficasse. Ele não aceitou, mas disse que voltaria, se Deus quisesse. Deixou ali Áquila e Priscila.",
           "Foi uma boa decisão. Os dois encontraram Apolo, pregador brilhante, mas com ensino incompleto, e o chamaram em particular para explicar melhor o caminho de Deus (Atos 18:26).",
         ],
-        hidden: [
-          ["O cabelo e o voto", "Pouco antes, em Cencreia, Paulo tinha raspado a cabeça por causa de um voto (Atos 18:18). O apóstolo da graça continuava vivendo devoções da sua cultura, sem impô-las aos outros."],
-        ],
-        lesson: "Corrigir em particular forma um pregador. Corrigir em público costuma perdê-lo.",
       },
       {
         city: "cesareia",
@@ -423,18 +323,9 @@ export const JOURNEYS: Journey[] = [
           "Ele desembarca, sobe para saudar a igreja, provavelmente em Jerusalém, e desce a Antioquia. Lucas resume mais de mil quilômetros em um versículo.",
           "Três anos antes, tinha saído para visitar igrejas na Ásia Menor. Voltou deixando comunidades cristãs na Europa.",
         ],
-        hidden: [
-          ["Ele sempre voltava", "As três viagens começam em Antioquia, e as duas primeiras terminam lá. Paulo, o grande pioneiro, nunca trabalhou solto."],
-        ],
-        lesson: "Quem vai longe precisa de um lugar para onde voltar.",
       },
     ],
     returnPath: [ANTIOQUIA],
-    hidden: [
-      ["Deus usou uma briga", "A separação de Paulo e Barnabé foi triste, mas duplicou as equipes. Isso não torna a briga boa. Mostra que Deus não para nela."],
-      ["As mulheres da viagem", "Lídia, a jovem escrava, as gregas de Tessalônica e de Bereia, Dâmaris e Priscila. Sem elas, a história da igreja na Europa seria outra."],
-      ["Paulo trabalhava com as mãos", "Fazer tendas, ofício que cheirava a couro, era malvisto pelos gregos cultos. Ele preferiu isso a ser confundido com os filósofos que cobravam para falar."],
-    ],
     aftermath: {
       title: "As cartas desta viagem",
       paragraphs: [
@@ -479,10 +370,6 @@ export const JOURNEYS: Journey[] = [
           "Depois de algum tempo, Paulo partiu mais uma vez, a pé, pela Galácia e pela Frígia. Era a terceira vez que visitava várias daquelas igrejas.",
           "Pelo relato de Atos, ele não voltou mais a Antioquia. Ninguém ali sabia que era a despedida.",
         ],
-        hidden: [
-          ["Mais de mil quilômetros a pé", "De Antioquia a Éfeso, pelo planalto, eram semanas de estrada, frio e calor. Lucas resume tudo em meio versículo."],
-        ],
-        lesson: "Nem sempre sabemos quando é a última vez. Vale a pena se despedir bem.",
       },
       {
         city: "efeso",
@@ -495,12 +382,6 @@ export const JOURNEYS: Journey[] = [
           "Por esse trabalho nasceram igrejas que ele nem visitou, como a de Colossos, fundada por Epafras. As sete igrejas do Apocalipse ficavam nessa mesma província.",
           "Quando Demétrio agitou os artesãos, o teatro se encheu. Paulo queria entrar, e os amigos não deixaram. Foi o escrivão da cidade quem acalmou o povo e disse que havia tribunais para isso.",
         ],
-        hidden: [
-          ["O sofrimento que Atos não conta", "Paulo diz que na Ásia perdeu a esperança até da própria vida (2 Coríntios 1:8) e fala em combater feras em Éfeso (1 Coríntios 15:32). Aconteceu algo muito grave que Lucas não detalha."],
-          ["Autoridades amigas", "Alguns asiarcas, ligados ao culto do imperador, eram amigos de Paulo e mandaram avisá-lo (Atos 19:31)."],
-          ["Aventais que curavam", "Os panos eram do trabalho de fazer tendas (Atos 19:12). Deus usou a roupa do serviço, e não uma roupa sagrada."],
-        ],
-        lesson: "Quando o evangelho entra de verdade, muda até a economia da cidade.",
       },
       {
         city: "filipos",
@@ -512,11 +393,6 @@ export const JOURNEYS: Journey[] = [
           "Paulo seguiu para a Macedônia angustiado, esperando notícias de Corinto. Tito chegou e contou que a igreja tinha se arrependido. Dali saiu 2 Coríntios, a carta em que ele mais abre o coração.",
           "Na volta, passou a Páscoa em Filipos e embarcou depois dos dias dos pães ázimos. Lucas volta a escrever \"nós\".",
         ],
-        hidden: [
-          ["Aflição por dentro e por fora", "\"Por fora combates, temores por dentro\" (2 Coríntios 7:5). É Paulo descrevendo a própria alma nessa passagem."],
-          ["Os pobres que insistiram em dar", "As igrejas da Macedônia eram muito pobres e pediram, com insistência, para participar da oferta (2 Coríntios 8:2–4)."],
-        ],
-        lesson: "Deus consola os abatidos, e muitas vezes faz isso com a chegada de um amigo.",
       },
       {
         city: "corinto",
@@ -527,11 +403,6 @@ export const JOURNEYS: Journey[] = [
           "Paulo passou o inverno na Grécia, hospedado por Gaio. Ditou a Tércio a carta aos Romanos. Febe, que servia na igreja de Cencreia, o porto ao lado, é recomendada na carta, e por isso se entende que foi ela quem a levou.",
           "Ia navegar direto para a Síria, mas descobriu uma trama para matá-lo. Mudou o plano e voltou por terra, pela Macedônia.",
         ],
-        hidden: [
-          ["A carta viajou com uma mulher", "Quem levava uma carta costumava lê-la e explicá-la. Febe pode ter sido a primeira pessoa a ler Romanos em voz alta."],
-          ["O plano era a Espanha", "Em Romanos 15:24, ele conta que queria passar por Roma e seguir adiante. Chegou a Roma, mas preso."],
-        ],
-        lesson: "Um inverno parado produziu a carta que mudaria a história da Igreja.",
       },
       {
         city: "troade",
@@ -543,11 +414,6 @@ export const JOURNEYS: Journey[] = [
           "No primeiro dia da semana, reuniram-se para partir o pão. Paulo ia embora no dia seguinte e falou até meia-noite. Havia muitas lâmpadas no andar de cima.",
           "Êutico, sentado na janela, adormeceu e caiu do terceiro andar. Foi levantado morto. Paulo se inclinou, o abraçou e disse que a vida estava nele. Subiram, comeram e conversaram até o dia clarear.",
         ],
-        hidden: [
-          ["Uma das primeiras reuniões no domingo", "O texto mostra cristãos reunidos no primeiro dia da semana para a ceia e a Palavra. Era à noite, porque o domingo era dia de trabalho."],
-          ["Êutico quer dizer afortunado", "O nome combina com o final da história. Muitas lâmpadas, ar abafado e um dia inteiro de serviço explicam o sono."],
-        ],
-        lesson: "A igreja não termina o culto quando alguém cai. Desce, abraça e recomeça.",
       },
       {
         city: "mileto",
@@ -561,11 +427,6 @@ export const JOURNEYS: Journey[] = [
           "Em Mileto, chamou os presbíteros. É o único discurso de Atos dirigido só a cristãos. Ele lembra a própria vida entre eles, entrega a igreja aos seus cuidados e avisa sobre lobos. Depois se ajoelha e ora com todos.",
           "Houve muito choro e abraços. O que mais doeu foi ouvir que não veriam mais o seu rosto.",
         ],
-        hidden: [
-          ["Três anos com lágrimas", "Ele diz que não cessou, noite e dia, de admoestar com lágrimas a cada um (Atos 20:31). O teólogo de Romanos chorava pelas pessoas."],
-          ["Mostrou as mãos", "\"Estas mãos me serviram\" (Atos 20:34). A defesa dele eram os calos."],
-        ],
-        lesson: "Um bom líder prepara as pessoas para viverem sem ele.",
       },
       {
         city: "patara",
@@ -577,10 +438,6 @@ export const JOURNEYS: Journey[] = [
           "Lucas escreve que eles se arrancaram dos irmãos, uma palavra forte. Passaram pelas ilhas de Cós e Rodes, famosa pelo Colosso, a estátua gigante que tinha caído por causa de um terremoto mais de dois séculos antes.",
           "Em Pátara acharam um navio que ia direto à Fenícia e embarcaram.",
         ],
-        hidden: [
-          ["A comitiva da oferta", "Com Paulo viajavam representantes de várias igrejas (Atos 20:4), levando o dinheiro para Jerusalém. Muitos olhos cuidavam da oferta, para que ninguém pudesse acusá-lo (2 Coríntios 8:20)."],
-        ],
-        lesson: "Transparência com dinheiro também é testemunho.",
       },
       {
         city: "tiro",
@@ -592,10 +449,6 @@ export const JOURNEYS: Journey[] = [
           "Enquanto o navio descarregava, procuraram os discípulos e ficaram sete dias. Os irmãos, pelo Espírito, diziam a Paulo que não subisse a Jerusalém.",
           "Na despedida, todos foram com mulheres e filhos até fora da cidade, ajoelharam-se na praia e oraram.",
         ],
-        hidden: [
-          ["Paulo desobedeceu ao Espírito?", "Ele mesmo disse que ia compelido pelo Espírito (Atos 20:22). Muitos entendem que o Espírito mostrou o sofrimento, e os amigos concluíram que ele não devia ir. O aviso era certo. A conclusão vinha do amor deles."],
-        ],
-        lesson: "Nem todo aviso de dor é ordem para voltar.",
       },
       {
         city: "cesareia",
@@ -607,10 +460,6 @@ export const JOURNEYS: Journey[] = [
           "Hospedaram-se na casa de Filipe, o evangelista, um dos sete escolhidos com Estêvão. Ele tinha quatro filhas que profetizavam.",
           "O profeta Ágabo tomou o cinto de Paulo, amarrou os próprios pés e mãos e disse que assim fariam com o dono. Todos choraram e pediram que ele não fosse. Ele respondeu que lhe partiam o coração e que estava pronto até para morrer. Então disseram: faça-se a vontade do Senhor.",
         ],
-        hidden: [
-          ["Filipe hospedou quem o fez fugir", "Anos antes, Filipe saiu de Jerusalém por causa da perseguição de Saulo, que aprovou a morte do seu colega Estêvão. Agora os dois dormem sob o mesmo teto. Não há cena maior de perdão em todo o livro."],
-        ],
-        lesson: "O evangelho põe à mesma mesa o perseguidor e o perseguido.",
       },
       {
         city: "jerusalem",
@@ -622,18 +471,7 @@ export const JOURNEYS: Journey[] = [
           "Alguns judeus da Ásia o viram e gritaram que ele tinha levado gregos ao lugar santo. A cidade se alvoroçou, e o arrastaram para fora. Soldados romanos o salvaram do linchamento.",
           "Da escada da fortaleza, ele pediu para falar e contou a sua conversão em aramaico. À noite, o Senhor apareceu e disse que ele também testificaria em Roma. Mais de quarenta homens juraram matá-lo, e um sobrinho descobriu o plano.",
         ],
-        hidden: [
-          ["Preso tentando agradar", "Paulo foi atacado enquanto fazia um gesto de paz para a sua própria gente. Boa intenção não evita injustiça."],
-          ["Um menino salvou o apóstolo", "É a única menção à família de Paulo em Atos: a irmã e o sobrinho (Atos 23:16)."],
-          ["As portas foram fechadas", "Atos 21:30 diz que logo as portas do Templo se fecharam. Lucas não comenta, mas é difícil não ver o símbolo."],
-        ],
-        lesson: "O lugar onde tudo deu errado foi onde Deus confirmou o próximo passo.",
       },
-    ],
-    hidden: [
-      ["Ele sabia o que o esperava", "Como Jesus, Paulo sobe a Jerusalém avisado da prisão. Lucas escreve os dois caminhos de modo parecido, para que o leitor perceba."],
-      ["A preocupação diária", "Em 2 Coríntios 11, ele lista açoites, naufrágios e fome, e termina com o que mais pesava: o cuidado de todas as igrejas."],
-      ["A oferta quase não aparece", "Atos mal cita o dinheiro, que era o motivo da viagem (Atos 24:17). É pelas cartas que sabemos o quanto importava."],
     ],
     aftermath: {
       title: "As cartas desta viagem",
@@ -679,10 +517,6 @@ export const JOURNEYS: Journey[] = [
           "Paulo foi entregue com outros presos a Júlio, da coorte augusta. Provavelmente alguns deles iam para morrer nas arenas. Lucas e Aristarco conseguiram lugar no navio.",
           "Depois de dois anos parado, ele finalmente vai para a cidade que sonhava visitar. Só que não do jeito que tinha planejado.",
         ],
-        hidden: [
-          ["Os amigos que foram junto", "Alguns estudiosos acham que os dois só puderam embarcar passando por servos dele. Não se sabe ao certo. Sabe-se que não o deixaram sozinho."],
-        ],
-        lesson: "A promessa de Deus pode se cumprir por um caminho que nunca escolheríamos.",
       },
       {
         city: "sidom",
@@ -693,10 +527,6 @@ export const JOURNEYS: Journey[] = [
           "No dia seguinte, o navio parou em Sidom, e Júlio permitiu que Paulo fosse ver os amigos e receber cuidados.",
           "É um detalhe pequeno no meio de um capítulo enorme, e Lucas quis guardá-lo.",
         ],
-        hidden: [
-          ["\"Cuidados\"", "A palavra era usada para tratamento de saúde. Paulo tinha passado dos cinquenta anos e trazia no corpo as marcas de muitos açoites."],
-        ],
-        lesson: "Aceitar cuidado também é humildade.",
       },
       {
         city: "mirra",
@@ -708,10 +538,6 @@ export const JOURNEYS: Journey[] = [
           "Com vento contrário, navegaram protegidos por Chipre e pela costa. Em Mirra, o centurião achou um navio de Alexandria que ia para a Itália e os passou para ele.",
           "Era um cargueiro grande, sem cabines. Os passageiros viviam no convés, expostos ao tempo.",
         ],
-        hidden: [
-          ["A pressa tinha dinheiro por trás", "Roma pagava bônus a donos de navio que levassem trigo no inverno. Isso ajuda a explicar por que arriscaram."],
-        ],
-        lesson: "Muitas tempestades começam em uma decisão em que o lucro falou mais alto.",
       },
       {
         city: "bons-portos",
@@ -723,10 +549,6 @@ export const JOURNEYS: Journey[] = [
           "Chegaram com dificuldade a Bons Portos. O outono avançava. Paulo, que já tinha sofrido três naufrágios (2 Coríntios 11:25), avisou que haveria perda da carga e de vidas.",
           "O centurião confiou mais no piloto e no dono. Queriam um porto melhor, a poucas horas dali. Soprou um vento suave, e pareceu que estavam certos.",
         ],
-        hidden: [
-          ["Ele falava por experiência, e não por visão", "Nesse momento, Paulo não diz que Deus lhe mostrou. Diz \"vejo\". Bom senso de quem viveu também serve a Deus."],
-        ],
-        lesson: "Vento favorável não é prova de que a decisão foi boa.",
       },
       {
         city: "malta",
@@ -738,12 +560,6 @@ export const JOURNEYS: Journey[] = [
           "De manhã, o navio bateu em um banco de areia. Os soldados queriam matar os presos para ninguém escapar, mas Júlio impediu, por causa de Paulo. Todos chegaram à praia.",
           "Chovia e fazia frio. O povo acendeu uma fogueira. Uma víbora se prendeu na mão de Paulo, e ele a sacudiu no fogo, sem sofrer mal algum. Depois orou pelo pai de Públio, que foi curado, e os outros doentes da ilha também vieram.",
         ],
-        hidden: [
-          ["O preso virou o comandante", "No começo, ninguém o ouve. No fim, o centurião, os soldados e os marinheiros fazem o que ele diz. Ele não ganhou um cargo. Ganhou confiança."],
-          ["Um pão partido no mar", "Tomou o pão, deu graças, partiu: as mesmas palavras da ceia. Diante de 276 pessoas, quase todas pagãs, ele deu graças em público."],
-          ["A distância bate", "Estudos da deriva de um navio desse tipo, com aquele vento, dão cerca de catorze dias entre Creta e Malta."],
-        ],
-        lesson: "Deus prometeu salvar as pessoas, e não o navio. Às vezes nos agarramos ao navio.",
       },
       {
         city: "siracusa",
@@ -755,10 +571,6 @@ export const JOURNEYS: Journey[] = [
           "Passados três meses de inverno, embarcaram em outro navio de Alexandria e pararam três dias em Siracusa.",
           "Lucas não diz que Paulo pregou ali. Uma tradição antiga da cidade liga o começo da igreja local à sua passagem.",
         ],
-        hidden: [
-          ["O mar que recebeu tantos exércitos", "Naquele porto, Atenas tinha perdido a sua grande frota. Agora entra um preso que levava uma mensagem mais duradoura que os impérios."],
-        ],
-        lesson: "Há paradas em que Deus só nos dá descanso, e isso basta.",
       },
       {
         city: "regio",
@@ -770,10 +582,6 @@ export const JOURNEYS: Journey[] = [
           "Costearam até Régio. Um dia depois, soprou o vento sul, e em dois dias fizeram mais de trezentos quilômetros.",
           "Depois de tantas semanas lutando contra o vento, agora ele empurra.",
         ],
-        hidden: [
-          ["O mesmo vento, outro resultado", "Em Creta, o vento sul enganou. Aqui, levou ao destino. Circunstância sozinha não é sinal."],
-        ],
-        lesson: "Esperar o tempo certo também é avançar.",
       },
       {
         city: "puteoli",
@@ -784,10 +592,6 @@ export const JOURNEYS: Journey[] = [
           "Desembarcaram no grande porto da Itália e acharam irmãos, que pediram que ficassem sete dias. O centurião permitiu.",
           "Dali em diante, o caminho era por terra, pela Via Ápia, com mais de duzentos quilômetros até a capital.",
         ],
-        hidden: [
-          ["Havia uma igreja antes do apóstolo", "Nem Pedro nem Paulo aparecem como fundadores. Cristãos comuns levaram a fé no navio, na loja e na cozinha."],
-        ],
-        lesson: "O evangelho costuma chegar primeiro pelos anônimos.",
       },
       {
         city: "roma",
@@ -798,18 +602,7 @@ export const JOURNEYS: Journey[] = [
           "Os irmãos de Roma saíram ao encontro dele na estrada. Ao vê-los, Paulo deu graças a Deus e tomou ânimo.",
           "Três dias depois, chamou os líderes judeus e explicou por que estava preso: pela esperança de Israel. Uns creram, outros não. Por dois anos inteiros, recebeu em casa todos os que o procuravam.",
         ],
-        hidden: [
-          ["Onésimo bateu a essa porta", "Foi provavelmente ali que um escravo fugitivo conheceu Cristo. A carta a Filemom nasceu dessa visita."],
-          ["Cristãos na casa de César", "Filipenses 4:22 manda saudações dos que são da casa de César. O evangelho entrou no palácio por servos e soldados."],
-          ["Um final aberto", "Atos termina sem contar o julgamento. A última palavra é sobre a Palavra que ninguém impediu."],
-        ],
-        lesson: "O pregador pode estar preso. A Palavra, não.",
       },
-    ],
-    hidden: [
-      ["Três vezes sem navio, e mais uma", "Antes desta viagem, Paulo já tinha naufragado três vezes e passado uma noite e um dia no mar (2 Coríntios 11:25). Atos não conta nenhuma dessas."],
-      ["O sonho e o jeito de Deus", "Três anos antes, ele escreveu aos romanos que queria visitá-los com alegria (Romanos 15:32). Chegou acorrentado e, mesmo assim, foi recebido com alegria."],
-      ["O mar no pensamento judaico", "Para os judeus, o mar era figura do caos. Paulo atravessa o caos e chega vivo, como Jonas, mas obedecendo."],
     ],
     aftermath: {
       title: "Depois de Atos: as últimas cartas e a morte",

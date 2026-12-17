@@ -4,17 +4,17 @@ import { BottomNav } from "@/components/home/BottomNav";
 import {
   KeyVerse,
   MAIN_STUDY_CLASS,
-  PanoramaNotes,
   PreviousNext,
   StudyCard,
   StudyHeader,
   StudyImage,
   StudyText,
+  Teachings,
 } from "@/components/bible-map/study-parts";
 import { BIBLE_BOOKS } from "@/lib/bible/books-data";
 import { BOOK_STUDIES, groupOfBook } from "@/lib/bible-map/books-data";
-import { PANORAMA_AT } from "@/lib/bible-map/panorama-at";
-import { PANORAMA_NT } from "@/lib/bible-map/panorama-nt";
+import { TEACHINGS_AT } from "@/lib/bible-map/teachings-at";
+import { TEACHINGS_NT } from "@/lib/bible-map/teachings-nt";
 
 const navItem = (index: number) => {
   const book = BIBLE_BOOKS[index];
@@ -27,7 +27,7 @@ export default async function LivroPage({ params }: { params: Promise<{ slug: st
   const book = BIBLE_BOOKS[index];
   if (!book) notFound();
   const study = BOOK_STUDIES[book.slug];
-  const panorama = PANORAMA_AT[book.slug] ?? PANORAMA_NT[book.slug];
+  const teachings = TEACHINGS_AT[book.slug] ?? TEACHINGS_NT[book.slug];
 
   return (
     <>
@@ -50,7 +50,6 @@ export default async function LivroPage({ params }: { params: Promise<{ slug: st
           ]}
         />
         <StudyText title="Sobre o livro" paragraphs={study.about} />
-        <StudyText title="O mundo daquela época" paragraphs={panorama.context} />
         <KeyVerse verse={study.verse} />
         <StudyCard title="Como o livro se divide">
           <ol className="flex flex-col gap-2">
@@ -64,7 +63,7 @@ export default async function LivroPage({ params }: { params: Promise<{ slug: st
             ))}
           </ol>
         </StudyCard>
-        <PanoramaNotes panorama={panorama} />
+        <Teachings teachings={teachings} />
         <StudyCard title="Jesus neste livro">
           <p className="leading-relaxed text-foreground">{study.christ}</p>
         </StudyCard>

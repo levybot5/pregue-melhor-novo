@@ -5,15 +5,15 @@ import {
   BulletList,
   KeyVerse,
   MAIN_STUDY_CLASS,
-  PanoramaNotes,
   PreviousNext,
   StudyCard,
   StudyHeader,
   StudyImage,
   StudyText,
+  Teachings,
 } from "@/components/bible-map/study-parts";
 import { CHARACTERS } from "@/lib/bible-map/characters-data";
-import { PANORAMA_CHARACTERS } from "@/lib/bible-map/panorama-characters";
+import { TEACHINGS_CHARACTERS } from "@/lib/bible-map/teachings-characters";
 
 const navItem = (index: number) => {
   const character = CHARACTERS[index];
@@ -25,7 +25,6 @@ export default async function PersonagemPage({ params }: { params: Promise<{ id:
   const index = CHARACTERS.findIndex((c) => c.id === id);
   const character = CHARACTERS[index];
   if (!character) notFound();
-  const panorama = PANORAMA_CHARACTERS[character.id];
   // "Pontos fortes" e "Lutas" não cabem para falar de Jesus.
   const isJesus = character.id === "jesus";
 
@@ -45,9 +44,8 @@ export default async function PersonagemPage({ params }: { params: Promise<{ id:
           facts={[["Onde está na Bíblia", character.passage]]}
         />
         <StudyText title="A história" paragraphs={character.story} />
-        <StudyText title="O mundo daquela época" paragraphs={panorama.context} />
         <KeyVerse verse={character.verse} />
-        <PanoramaNotes panorama={panorama} />
+        <Teachings teachings={TEACHINGS_CHARACTERS[character.id]} />
         <div className="grid gap-3 sm:grid-cols-2">
           <StudyCard title={isJesus ? "Como Ele viveu" : "Pontos fortes"}>
             <BulletList items={character.strengths} />

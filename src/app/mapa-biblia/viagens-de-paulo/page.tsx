@@ -4,31 +4,32 @@ import { BottomNav } from "@/components/home/BottomNav";
 import {
   ListHeader,
   MAIN_LIST_CLASS,
-  NotesCard,
   SectionChips,
   StudyCard,
   StudyLinkCard,
   StudyText,
+  Teachings,
 } from "@/components/bible-map/study-parts";
 import { JOURNEYS, LETTERS } from "@/lib/bible-map/journeys-data";
-import { PAUL_INTRO, PAUL_LIFE, PAUL_WORLD } from "@/lib/bible-map/paul-world";
+import { PAUL_INTRO, PAUL_LIFE } from "@/lib/bible-map/paul-world";
+import { PAUL_TEACHINGS } from "@/lib/bible-map/teachings-journeys";
 
-// Viagens de Paulo: as quatro viagens (cada uma abre ./[id]) e o pano de
-// fundo comum: o mundo da época, a vida dele e as cartas.
+// Viagens de Paulo: as quatro viagens (cada uma abre ./[id]), os
+// ensinamentos, a vida dele e as cartas.
 export default function ViagensDePauloPage() {
   return (
     <>
       <AppHeader backHref="/mapa-biblia" />
       <main className={MAIN_LIST_CLASS}>
         <ListHeader title="Viagens de Paulo">
-          Quatro viagens, cidade por cidade: a história, os deuses do lugar, os símbolos e o que
-          pouca gente percebe.
+          Quatro viagens, cidade por cidade: o que aconteceu, o que simboliza e o que ensina para a
+          vida.
         </ListHeader>
         <SectionChips
           label="Seções"
           items={[
             { id: "viagens", title: "As viagens" },
-            { id: "mundo", title: "O mundo de Paulo" },
+            { id: "ensinamentos", title: "Ensinamentos" },
             { id: "vida", title: "A vida dele" },
             { id: "cartas", title: "As cartas" },
           ]}
@@ -48,12 +49,8 @@ export default function ViagensDePauloPage() {
             </li>
           ))}
         </ol>
-        <div id="mundo" className="scroll-mt-4">
-          <NotesCard
-            title="O mundo de Paulo"
-            intro="Como se viajava, no que se cria e o que era preciso para anunciar Jesus."
-            notes={PAUL_WORLD}
-          />
+        <div id="ensinamentos" className="scroll-mt-4">
+          <Teachings teachings={PAUL_TEACHINGS} />
         </div>
         <div id="vida" className="scroll-mt-4">
           <StudyCard title="A vida dele em ordem">

@@ -1,67 +1,19 @@
-import type { StudyNote } from "./types";
+import type { Teaching } from "./types";
 
-// Panorama da época dos reis: os deuses que disputavam o coração do povo
-// e os impérios ao redor. Texto autoral do Pregue Melhor.
-
-export const KINGS_CONTEXT = [
-  "Israel era pequeno e ficava no corredor entre o Egito e a Mesopotâmia. Quem quisesse controlar o comércio e os exércitos da região precisava passar por ali. Por isso quase todo rei enfrentou a mesma pergunta: confiar em Deus ou em uma aliança com alguém mais forte?",
-  "Os livros de Reis foram concluídos no exílio, para um povo que perguntava como tinha perdido tudo. Por isso eles não medem um rei por riqueza, exército ou tempo no trono. Medem por uma coisa só: ele levou o povo para perto ou para longe do Senhor?",
-];
+// Ensinamentos da época dos reis, no mesmo formato de teachings-at.ts.
+// Texto autoral do Pregue Melhor.
 
 // Por que a Bíblia avalia os reis.
 export const JUDGMENT_NOTE =
   "Em Reis e Crônicas, quase todo rei recebe uma avaliação, com frases que se repetem: \"fez o que era reto\" ou \"fez o que era mau aos olhos do Senhor\". Não é opinião nossa. Em cada rei abaixo, você encontra essa avaliação, resumida, e o versículo em que ela está.";
 
-export const GODS: StudyNote[] = [
-  [
-    "Baal",
-    "O nome quer dizer senhor. Era o deus da tempestade e da chuva em Canaã, representado com um raio na mão ou como touro. Em uma terra sem grandes rios, quem mandava na chuva mandava na comida. Textos achados em Ugarite, na Síria, contam que ele morria na seca e voltava com as chuvas.",
-  ],
-  [
-    "Aserá e Astarote",
-    "Deusas ligadas à fertilidade e, no caso de Astarote, também à guerra. Aserá era representada por um poste ou uma árvore junto ao altar. Inscrições achadas no deserto, em Kuntillet Ajrud, falam do Senhor \"e sua Aserá\": mostram a mistura que os profetas combatiam.",
-  ],
-  [
-    "Moloque",
-    "Deus ligado aos amonitas e ao sacrifício de crianças pelo fogo. Em Jerusalém, isso acontecia no vale de Hinom, ao sul da cidade. Josias destruiu o lugar. O nome do vale, em grego, deu a palavra Geena, que Jesus usa para falar do inferno.",
-  ],
-  [
-    "Camos",
-    "Deus nacional de Moabe. Na pedra de Mesa, um rei moabita agradece a ele por ter vencido Israel. É a mesma guerra de 2 Reis 3, contada pelo outro lado.",
-  ],
-  [
-    "Os bezerros de ouro",
-    "Jeroboão talvez não quisesse trocar de Deus, e sim dar a Ele um pedestal visível, como faziam os povos vizinhos com os touros. Na prática, o povo adorou a imagem. Ele repetiu, quase com as mesmas palavras, o erro do Sinai.",
-  ],
-  [
-    "Os altos",
-    "Altares em colinas, usados por cananeus e depois por israelitas. Alguns eram para Baal, outros diziam ser para o Senhor. Vários reis bons não tiveram coragem de mexer neles. Era o pecado com que todos já tinham se acostumado.",
-  ],
-  [
-    "Os astros e a Rainha dos Céus",
-    "Com a influência da Assíria e da Babilônia, o povo passou a queimar incenso ao sol, à lua e às estrelas nos terraços das casas. Manassés colocou esses altares dentro do próprio Templo.",
-  ],
-];
-
-export const EMPIRES: StudyNote[] = [
-  [
-    "Egito",
-    "Sempre prometia ajuda e quase nunca chegava a tempo. Um oficial assírio o chamou de cana quebrada, que fura a mão de quem se apoia (2 Reis 18:21).",
-  ],
-  [
-    "Síria (Arã)",
-    "Com capital em Damasco, foi o inimigo mais constante do norte no tempo de Elias e Eliseu. Em outros momentos, virou aliada contra Judá.",
-  ],
-  [
-    "Assíria",
-    "Dominou pelo medo, entre os séculos IX e VII a.C. Tomou Samaria em 722 a.C. e espalhou o povo por outras terras. Os palácios de Nínive mostravam em pedra as cidades conquistadas, entre elas Laquis, em Judá.",
-  ],
-  [
-    "Babilônia",
-    "Venceu a Assíria e destruiu Jerusalém em 586 a.C. Levou a elite, os artesãos e os objetos do Templo. No exílio, longe do altar, o povo aprendeu a se reunir em volta das Escrituras.",
-  ],
-  [
-    "Pérsia",
-    "Conquistou a Babilônia em 539 a.C. e permitiu que os povos voltassem às suas terras. O rei Ciro é chamado de ungido em Isaías 45:1, mesmo sem conhecer a Deus.",
-  ],
+// [título, onde está, cena, símbolo, sabedoria]
+export const KINGS_TEACHINGS: Teaching[] = [
+  ["Queremos ser como os outros", "1 Samuel 8:4–20", "Israel não tinha rei, porque Deus era o seu Rei. O povo foi a Samuel e pediu um, para ser como as outras nações. Deus avisou que o rei tomaria os filhos, as terras e as colheitas deles. Mesmo assim, insistiram.", "Deus tinha feito aquele povo para ser diferente, e eles sentiram vergonha disso. Queriam alguém que pudessem ver, com coroa e cavalo. Deus atendeu ao pedido, e isso também foi uma lição: às vezes Ele nos dá o que pedimos para que descubramos o que tínhamos.", "Cuidado com a vontade de ser igual aos outros. Você pode trocar o Rei que te dá tudo por um rei que te toma."],
+  ["O deus que não respondeu", "1 Reis 18:21–39", "O povo servia a Baal, que diziam mandar na chuva e na colheita. No monte Carmelo, os profetas dele gritaram desde a manhã e se feriram, e nada aconteceu. Elias fez uma oração curta, e o fogo do Senhor desceu.", "Baal era a promessa de ter a despensa cheia. Todo ídolo é assim: promete o que mais tememos perder. E repare no que ele pede: mais grito, mais corte, mais sangue. Antes de orar, Elias consertou o altar do Senhor, que estava quebrado. Deus não precisou de barulho. Esperava um altar restaurado.", "Um ídolo sempre pede mais e nunca responde. Se você vive se ferindo para ser atendido, pergunte a quem está orando."],
+  ["A fé que ficou perto demais", "1 Reis 12:26–33", "O rei Jeroboão teve medo de perder o povo, que ia adorar em Jerusalém. Fez dois bezerros de ouro, pôs um em cada ponta do país e disse que era muito trabalho subir até lá.", "Ele não mandou o povo abandonar a fé. Ofereceu uma versão mais fácil, perto de casa, sem viagem e sem custo. Por trás da facilidade estava o medo de um rei, que queria manter o povo na mão. O bezerro brilhava, cabia no caminho e não pedia mudança nenhuma.", "Desconfie de um deus que combina sempre com a sua preguiça. A subida fazia parte do encontro."],
+  ["O altar que cobrava os filhos", "2 Crônicas 28:1–3; Jeremias 7:31", "O rei Acaz queimou os próprios filhos em sacrifício aos ídolos, como faziam outros povos. Deus disse, por Jeremias, que nunca mandou isso, nem Lhe passou pelo coração.", "No monte, Deus segurou a mão de Abraão e poupou o filho. Nesse vale, o ídolo queria o filho até o fim. É a diferença entre os dois. O ídolo pede que você entregue quem ama para conseguir o que quer. Deus entregou o Seu próprio Filho para ter você de volta.", "Hoje ninguém acende aquele fogo, mas há filhos entregues ao trabalho, à fama e ao dinheiro dos pais. Veja quem está pagando pelo seu altar."],
+  ["Os altares que ninguém teve coragem de tirar", "2 Reis 12:2–3; 18:3–4", "Vários reis bons fizeram o que era certo, mas a Bíblia acrescenta: os altos não foram tirados. Eram altares nas colinas, aos quais todos já estavam acostumados. Só muito tempo depois Ezequias os removeu.", "Os altos são o \"mas\" no meio de uma vida boa. Todo mundo sabia que estavam lá. Ninguém mexia, porque vinham dos avós e porque mexer causaria briga. Ezequias quebrou até a serpente de bronze do tempo de Moisés, porque o povo queimava incenso a ela. Até uma bênção antiga pode virar ídolo.", "Qual é o \"mas\" que aparece depois do seu nome? O que você tolera hoje, os seus filhos vão achar normal."],
+  ["A cana que fura a mão", "2 Reis 18:19–22; 19:14–19", "Cercada pela Assíria, Jerusalém era tentada a se apoiar no Egito. O próprio inimigo zombou: o Egito é uma cana quebrada, que fura a mão de quem se apoia nela. O rei Ezequias levou a carta de ameaça ao Templo e a abriu diante do Senhor.", "Uma cana rachada parece bengala até você pôr o peso nela. Aí ela quebra e ainda machuca. Muitos apoios da vida são assim: servem enquanto não precisamos deles de verdade. Ezequias não respondeu à carta nem a escondeu. Estendeu o papel no chão e deixou Deus ler.", "Antes de se apoiar em alguém com todo o seu peso, veja se é bengala ou cana. E, quando a ameaça chegar por escrito, abra-a diante de Deus."],
+  ["O livro perdido dentro da casa de Deus", "2 Reis 22:8–13", "No tempo do rei Josias, o Templo estava em reforma. Durante a obra, o sacerdote achou o livro da Lei. Leram para o rei, e ele rasgou as vestes, porque percebeu o quanto o povo tinha se afastado.", "A Palavra não se perdeu em terra inimiga. Perdeu-se dentro do Templo, debaixo do movimento, da poeira e das obras. Havia sacerdotes, ofertas e prédio, e ninguém sentiu falta dela. Só quando começaram a consertar a casa, encontraram o que dava sentido a ela.", "É possível perder a Palavra sem sair da igreja. Se hoje você abrisse a Bíblia, quanto pó teria que tirar?"],
 ];

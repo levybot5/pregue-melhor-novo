@@ -5,16 +5,17 @@ import {
   BulletList,
   KeyVerse,
   MAIN_STUDY_CLASS,
-  NotesCard,
   PreviousNext,
   StudyCard,
   StudyHeader,
   StudyImage,
   StudyLinkCard,
   StudyText,
+  Teachings,
 } from "@/components/bible-map/study-parts";
 import { BottomNav } from "@/components/home/BottomNav";
 import { JOURNEYS, stopCity } from "@/lib/bible-map/journeys-data";
+import { JOURNEY_TEACHINGS } from "@/lib/bible-map/teachings-journeys";
 
 const navItem = (index: number) => {
   const journey = JOURNEYS[index];
@@ -68,13 +69,13 @@ export default async function ViagemPage({ params }: { params: Promise<{ id: str
                   title={`${i + 1}. ${stopCity(stop).name}`}
                   kicker={stop.passage}
                   summary={stop.text}
-                  cta="Conhecer a cidade →"
+                  cta="Ver o ensinamento →"
                 />
               </li>
             ))}
           </ol>
         </section>
-        <NotesCard title="O que pouca gente percebe" notes={journey.hidden} />
+        <Teachings teachings={JOURNEY_TEACHINGS[journey.id]} />
         <StudyText title={journey.aftermath.title} paragraphs={journey.aftermath.paragraphs} />
         <StudyCard title="O que aprendemos">
           <BulletList items={journey.lessons} />
