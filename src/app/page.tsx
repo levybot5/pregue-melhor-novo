@@ -237,7 +237,7 @@ export default async function Home() {
             <ToolCoverCard
               href="/mapa-biblia"
               title="Mapa da Bíblia"
-              description="Linha do tempo, livros, personagens e viagens de Paulo."
+              description="Livros, personagens, reis e viagens de Paulo, com ensinamentos."
               icon={<MapIcon />}
               coverImage="/home/mapa-biblia.webp"
             />

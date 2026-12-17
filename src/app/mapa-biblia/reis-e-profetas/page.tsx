@@ -1,88 +1,67 @@
-import Link from "next/link";
 import { AppHeader } from "@/components/AppHeader";
 import { BottomNav } from "@/components/home/BottomNav";
 import {
   ListHeader,
   MAIN_LIST_CLASS,
   SectionChips,
-  StudyCard,
   StudyImage,
-  Teachings,
+  StudyLinkCard,
 } from "@/components/bible-map/study-parts";
 import { KINGDOMS, PROPHET_GROUPS } from "@/lib/bible-map/kings-data";
-import { JUDGMENT_NOTE, KINGS_TEACHINGS } from "@/lib/bible-map/kings-panorama";
+import { KING_STUDIES } from "@/lib/bible-map/kings-studies";
+import { KINGS_TEACHINGS } from "@/lib/bible-map/kings-panorama";
 
-// Profetas e Reis: todos os reis em ordem, com a avaliação que a própria
-// Bíblia faz, e os profetas por época. O estudo inteiro cabe nesta página.
+const PROPHET_COUNT = PROPHET_GROUPS.reduce((total, g) => total + g.prophets.length, 0);
+
+// Profetas e Reis: cartões na ordem em que reinaram; cada rei abre
+// ./[rei], e os ensinamentos da época ficam em ./ensinamentos.
 export default function ReisEProfetasPage() {
   return (
     <>
       <AppHeader backHref="/mapa-biblia" />
       <main className={MAIN_LIST_CLASS}>
         <ListHeader title="Profetas e Reis">
-          Os reis de Israel e Judá em ordem, como a Bíblia avalia cada um e quais profetas
-          falaram naquele tempo.
+          Primeiro um só reino. Depois, dois: Judá, no sul, e Israel, no norte. Toque em um rei
+          para ver a história e o ensinamento.
         </ListHeader>
         <SectionChips
           label="Seções"
-          items={[{ id: "ensinamentos", title: "Ensinamentos" }, ...KINGDOMS, { id: "profetas", title: "Profetas" }]}
+          items={[
+            { id: "reino-unido", title: "Reino Unido" },
+            { id: "juda", title: "Judá" },
+            { id: "israel", title: "Israel" },
+            { id: "profetas", title: "Profetas" },
+          ]}
         />
-        <p className="text-xs text-muted">
-          Datas aproximadas. Alguns reinados se sobrepõem porque pai e filho governaram juntos.
-        </p>
+        <div className="grid">
+          <StudyLinkCard
+            href="/mapa-biblia/reis-e-profetas/ensinamentos"
+            image="/mapa/linha-do-tempo/elias.webp"
+            title="Comece por aqui"
+            kicker={`${KINGS_TEACHINGS.length} ensinamentos`}
+            summary="Os ídolos, os altares e o livro perdido: o que o tempo dos reis ensina para hoje."
+          />
+        </div>
 
-        <section id="ensinamentos" className="flex scroll-mt-4 flex-col gap-4">
-          <Teachings teachings={KINGS_TEACHINGS} />
-          <StudyCard title="Como a Bíblia avalia cada rei">
-            <p className="leading-relaxed text-foreground">{JUDGMENT_NOTE}</p>
-          </StudyCard>
-        </section>
-
-        {KINGDOMS.map((kingdom, kingdomIndex) => (
-          <section key={kingdom.id} id={kingdom.id} className="flex scroll-mt-4 flex-col gap-4">
-            <StudyImage
-              src={`/mapa/reis-e-profetas/${kingdom.id}.webp`}
-              alt=""
-              priority={kingdomIndex === 0}
-            />
-            <div className="flex flex-col gap-1">
-              <h2 className="text-xl font-bold text-foreground">{kingdom.title}</h2>
-              <span className="text-xs font-semibold uppercase tracking-wide text-accent">
-                {kingdom.span}
-              </span>
-              <p className="text-foreground">{kingdom.intro}</p>
-            </div>
-            <ol className="flex flex-col gap-3">
+        {KINGDOMS.map((kingdom) => (
+          <section key={kingdom.id} id={kingdom.id} className="flex scroll-mt-4 flex-col gap-3">
+            <SectionIntro
+              title={kingdom.title}
+              count={`${kingdom.kings.length} reis`}
+              image={`/mapa/reis-e-profetas/${kingdom.id}.webp`}
+            >
+              {kingdom.intro}
+            </SectionIntro>
+            <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {kingdom.kings.map((king, i) => (
-                <li
-                  key={king.name}
-                  className="flex flex-col gap-1.5 rounded-2xl border border-card-border bg-card p-4"
-                >
-                  <div className="flex flex-col gap-0.5">
-                    <h3 className="text-base font-bold text-foreground">
-                      {i + 1}. {king.name}
-                    </h3>
-                    <span className="text-xs font-semibold text-accent">{king.date}</span>
-                  </div>
-                  <p className="text-sm leading-relaxed text-foreground">{king.text}</p>
-                  <p className="border-l-2 border-accent pl-3 text-sm leading-relaxed text-foreground">
-                    <span className="font-semibold">A avaliação da Bíblia:</span> {king.judgment}
-                  </p>
-                  {king.wisdom && (
-                    <p className="rounded-xl bg-accent-soft p-3 leading-relaxed text-foreground">
-                      <span className="font-bold">Sabedoria:</span> {king.wisdom}
-                    </p>
-                  )}
-                  {king.prophets && (
-                    <p className="text-sm text-muted">
-                      <span className="font-semibold text-foreground">Profetas da época:</span>{" "}
-                      {king.prophets}
-                    </p>
-                  )}
-                  <p className="text-sm text-muted">
-                    <span className="font-semibold text-foreground">Na Bíblia:</span>{" "}
-                    {king.passage}
-                  </p>
+                <li key={king.id} className="grid">
+                  <StudyLinkCard
+                    href={`/mapa-biblia/reis-e-profetas/${king.id}`}
+                    image={`/mapa/reis-e-profetas/${king.id}.webp`}
+                    title={`${i + 1}. ${king.name}`}
+                    kicker={king.date}
+                    summary={KING_STUDIES[king.id].summary}
+                  />
                 </li>
               ))}
             </ol>
@@ -90,48 +69,62 @@ export default function ReisEProfetasPage() {
         ))}
 
         <section id="profetas" className="flex scroll-mt-4 flex-col gap-4">
-          <StudyImage src="/mapa/reis-e-profetas/profetas.webp" alt="" />
-          <div className="flex flex-col gap-1">
-            <h2 className="text-xl font-bold text-foreground">Profetas</h2>
-            <p className="text-foreground">
-              Homens e mulheres que falaram em nome de Deus a reis e ao povo, muitas vezes sem
-              serem ouvidos.
-            </p>
-          </div>
+          <SectionIntro
+            title="Profetas"
+            count={`${PROPHET_COUNT} profetas`}
+            image="/mapa/reis-e-profetas/profetas.webp"
+          >
+            Homens e mulheres que falaram em nome de Deus a reis e ao povo, muitas vezes sem serem
+            ouvidos.
+          </SectionIntro>
           {PROPHET_GROUPS.map((group) => (
             <div key={group.id} className="flex flex-col gap-3">
-              <h3 className="border-b border-card-border pb-2 text-lg font-bold text-foreground">
-                {group.title}
-              </h3>
+              <h3 className="text-base font-bold text-foreground">{group.title}</h3>
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {group.prophets.map((prophet) => (
-                  <li
-                    key={prophet.name}
-                    className="flex flex-col gap-1 rounded-2xl border border-card-border bg-card p-4"
-                  >
-                    <h4 className="text-base font-bold text-foreground">{prophet.name}</h4>
-                    <span className="text-xs font-semibold text-accent">{prophet.date}</span>
-                    <p className="text-sm leading-relaxed text-foreground">{prophet.message}</p>
-                    <p className="text-sm text-muted">
-                      <span className="font-semibold text-foreground">Falou a:</span>{" "}
-                      {prophet.audience}
-                    </p>
-                    {prophet.link && (
-                      <Link
-                        href={prophet.link.href}
-                        className="text-sm font-semibold text-primary"
-                      >
-                        {prophet.link.label} →
-                      </Link>
-                    )}
+                  <li key={prophet.name} className="grid">
+                    <StudyLinkCard
+                      href={prophet.href}
+                      image={prophet.image}
+                      title={prophet.name}
+                      kicker={`Falou a: ${prophet.audience}`}
+                      summary={prophet.message}
+                    />
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </section>
+
+        <p className="text-xs text-muted">
+          Datas aproximadas. Alguns reinados se sobrepõem porque pai e filho governaram juntos.
+        </p>
       </main>
       <BottomNav />
+    </>
+  );
+}
+
+function SectionIntro({
+  title,
+  count,
+  image,
+  children,
+}: {
+  title: string;
+  count: string;
+  image: string;
+  children: string;
+}) {
+  return (
+    <>
+      <div className="flex items-baseline justify-between gap-3 border-b border-card-border pb-2">
+        <h2 className="text-lg font-bold text-foreground">{title}</h2>
+        <span className="shrink-0 text-sm font-semibold text-accent">{count}</span>
+      </div>
+      <StudyImage src={image} alt="" />
+      <p className="leading-relaxed text-foreground">{children}</p>
     </>
   );
 }

@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
 // Bumpar essa string a cada atualização que mereça avisar de novo —
 // só isso já faz o popup voltar a aparecer pra quem já viu a anterior
 // (guardado por chave, não por "já viu algum popup alguma vez").
-const UPDATE_KEY = "update-seen-2026-09-30-esbocos-prontos";
+const UPDATE_KEY = "update-seen-2026-12-17-mapa-da-biblia";
 
 // Mesmo padrão de InstallPwaBanner: leitura de localStorage via
 // useSyncExternalStore, não setState em efeito — servidor sempre
@@ -46,52 +48,52 @@ export function UpdateAnnouncementModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 px-4 pb-6 sm:items-center">
-      <div className="flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-card-border bg-card p-6">
-        <div className="flex flex-col gap-1">
-          <span className="text-xs font-semibold uppercase tracking-wide text-accent">
-            Atualização
-          </span>
-          <h2 className="text-lg font-bold text-foreground">Se liga no que chegou 👀</h2>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="update-title"
+        className="flex max-h-[calc(100dvh-3rem)] w-full max-w-sm flex-col overflow-y-auto rounded-2xl border border-card-border bg-card"
+      >
+        <div className="relative aspect-[16/9] w-full shrink-0">
+          <Image
+            src="/home/mapa-biblia.webp"
+            alt=""
+            fill
+            sizes="384px"
+            className="object-cover object-[center_45%]"
+          />
         </div>
+        <div className="flex flex-col gap-4 p-5">
+          <div className="flex flex-col gap-1">
+            <span className="text-sm font-semibold text-accent">O aplicativo foi atualizado</span>
+            <h2 id="update-title" className="text-xl font-bold text-foreground">
+              Chegou o Mapa da Bíblia
+            </h2>
+          </div>
 
-        <ul className="flex flex-col gap-3 text-sm text-foreground">
-          <li className="flex items-start gap-2.5">
-            <span className="mt-0.5">📖</span>
-            <span>
-              <strong>Nova tradução na Bíblia Guiada</strong> — agora dá pra ler em Bíblia Livre,
-              uma linguagem mais simples, ao lado do Almeida Corrigida Fiel de sempre.
-            </span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <span className="mt-0.5">📚</span>
-            <span>
-              <strong>Versículos de apoio na Pregação Completa</strong> — cada ponto da mensagem
-              agora traz referências cruzadas reais, não só o texto base.
-            </span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <span className="mt-0.5">🗣️</span>
-            <span>
-              <strong>Bíblia Viva como opção de linguagem</strong> — escolha esse estilo mais
-              coloquial ao gerar pregação, aula bíblica ou comentário.
-            </span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <span className="mt-0.5">📂</span>
-            <span>
-              <strong>+50 esboços prontos na Biblioteca</strong> — mais opções de fé, família,
-              oração, jovens, datas especiais e muito mais.
-            </span>
-          </li>
-        </ul>
+          <p className="leading-relaxed text-foreground">
+            Os 66 livros, 32 personagens, 42 reis e as viagens de Paulo, tudo com ilustração. Em
+            cada um, você entende a cena, o que ela simboliza e a sabedoria para a vida e para a
+            sua pregação.
+          </p>
 
-        <button
-          type="button"
-          onClick={handleDismiss}
-          className="flex min-h-[48px] items-center justify-center rounded-2xl bg-primary px-5 font-semibold text-primary-foreground"
-        >
-          Continuar
-        </button>
+          <div className="flex flex-col gap-1">
+            <Link
+              href="/mapa-biblia"
+              onClick={handleDismiss}
+              className="flex min-h-[48px] items-center justify-center rounded-2xl bg-primary px-5 font-semibold text-primary-foreground"
+            >
+              Abrir o Mapa da Bíblia
+            </Link>
+            <button
+              type="button"
+              onClick={handleDismiss}
+              className="min-h-[44px] text-sm font-medium text-muted"
+            >
+              Agora não
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
