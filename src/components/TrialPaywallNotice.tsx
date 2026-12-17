@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountHint } from "@/components/AccountHint";
 
 // Só aparece quando o usuário TENTA uma 4ª geração depois de esgotar o
 // trial (nunca automaticamente ao terminar a 3ª) — ver
@@ -27,6 +28,8 @@ export function TrialPaywallNotice() {
       >
         Ver planos
       </Link>
+
+      <AccountHint />
     </div>
   );
 }

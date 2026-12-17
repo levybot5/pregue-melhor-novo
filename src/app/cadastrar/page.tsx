@@ -7,6 +7,7 @@ import { AuthLogo } from "@/components/AuthLogo";
 import { PasswordInput } from "@/components/PasswordInput";
 import { GoogleIcon } from "@/components/GoogleIcon";
 import { BackLink } from "@/components/reading";
+import { suggestEmail } from "@/lib/email-suggestion";
 import { signUpAction, type CadastrarState } from "./actions";
 import { signInWithGoogleAction } from "@/app/entrar/actions";
 
@@ -40,6 +41,8 @@ export default function CadastrarPage() {
 
   const [email, setEmail] = useState("");
   const [emailTouched, setEmailTouched] = useState(false);
+  // E-mail que a pessoa confirmou estar certo, mesmo parecendo erro.
+  const [confirmedEmail, setConfirmedEmail] = useState<string | null>(null);
   const [password, setPassword] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
 
@@ -52,6 +55,10 @@ export default function CadastrarPage() {
     emailTouched && email.length > 0 && !isValidEmail(email)
       ? "Digite um e-mail válido."
       : null;
+  // "gmailail.comr" passa como e-mail válido e cria uma conta em que a
+  // pessoa não encontra o próprio plano (ver lib/email-suggestion.ts).
+  const emailSuggestion =
+    emailTouched && isValidEmail(email) && confirmedEmail !== email ? suggestEmail(email) : null;
   const passwordError =
     password.length > 0 && password.length < 6
       ? "A senha precisa ter pelo menos 6 caracteres."
@@ -69,6 +76,12 @@ export default function CadastrarPage() {
     if (password.length < 6) {
       event.preventDefault();
       setFormError("A senha precisa ter pelo menos 6 caracteres.");
+      return;
+    }
+    if (confirmedEmail !== email && suggestEmail(email)) {
+      event.preventDefault();
+      setEmailTouched(true);
+      setFormError("Confira o seu e-mail antes de continuar.");
     }
   }
 
@@ -123,6 +136,38 @@ export default function CadastrarPage() {
               />
               {emailError && <span className="text-sm text-red-600">{emailError}</span>}
             </label>
+
+            {emailSuggestion && (
+              <div
+                role="alert"
+                className="flex flex-col gap-3 rounded-2xl border border-accent bg-accent-soft p-4"
+              >
+                <p className="text-sm text-foreground">
+                  O e-mail parece ter um erro. Você quis dizer{" "}
+                  <strong className="wrap-anywhere">{emailSuggestion}</strong>?
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail(emailSuggestion);
+                    setFormError(null);
+                  }}
+                  className="flex min-h-[48px] items-center justify-center rounded-2xl bg-primary px-5 font-semibold text-primary-foreground"
+                >
+                  Sim, corrigir
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirmedEmail(email);
+                    setFormError(null);
+                  }}
+                  className="min-h-[44px] text-sm font-medium text-foreground underline underline-offset-4"
+                >
+                  Não, o que digitei está certo
+                </button>
+              </div>
+            )}
 
             <PasswordInput
               name="password"

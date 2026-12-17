@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PLANS } from "@/services/billing/pricing";
 import { getCurrentUser } from "@/services/auth";
 import { resolvePartner, planPriceFor } from "@/services/billing/partners";
+import { AccountHint } from "@/components/AccountHint";
 import { AppHeader } from "@/components/AppHeader";
 import { BottomNav } from "@/components/home/BottomNav";
 
@@ -27,6 +28,8 @@ export default async function PlanosPage() {
           Pregue Melhor Pro
         </h1>
       </header>
+
+      <AccountHint />
 
       <div className="flex flex-col gap-4 rounded-2xl border-2 border-primary bg-card p-6 shadow-sm">
         <span className="w-fit rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary-foreground">

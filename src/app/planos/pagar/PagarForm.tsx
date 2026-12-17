@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, useTransition } from "react";
 import { CheckIcon, SpinnerIcon } from "@/components/icons";
+import { AccountHint } from "@/components/AccountHint";
 import { AppHeader } from "@/components/AppHeader";
 import { BottomNav } from "@/components/home/BottomNav";
 import {
@@ -321,6 +322,8 @@ export function PagarForm({ planId, planPrice }: { planId: PlanId; planPrice: nu
         </p>
         <p className="text-muted">Pagamento único via Pix — {plan.days} dias de acesso.</p>
       </header>
+
+      <AccountHint />
 
       <label className="flex items-start gap-3 rounded-2xl border border-card-border bg-card p-4">
         <input

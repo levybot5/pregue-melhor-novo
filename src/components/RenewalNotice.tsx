@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountHint } from "@/components/AccountHint";
 
 // Distinta de TrialPaywallNotice de propósito: quem já foi assinante e
 // venceu (PIX sem renovação automática, ou cartão cancelado) nunca
@@ -24,6 +25,8 @@ export function RenewalNotice() {
       <p className="text-xs text-muted">
         Sua Biblioteca, favoritos e progresso na Academia continuam salvos.
       </p>
+
+      <AccountHint />
     </div>
   );
 }
