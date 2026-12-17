@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/services/auth";
 import { getBook } from "@/lib/bible/books-data";
 import { AppHeader } from "@/components/AppHeader";
 import { BottomNav } from "@/components/home/BottomNav";
+import { StudyImage } from "@/components/bible-map/study-parts";
 
 export const dynamic = "force-dynamic";
 
@@ -29,11 +30,22 @@ export default async function BibliaCompletaLivroPage({
     <>
       <AppHeader backHref="/biblia-completa" />
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 pb-[calc(4.5rem+env(safe-area-inset-bottom))] pt-6 lg:pb-10">
+        <StudyImage
+          src={`/mapa/livros/${book.slug}.webp`}
+          alt={`Ilustração do livro de ${book.name}`}
+          priority
+        />
         <header className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold tracking-tight text-foreground">{book.name}</h1>
           <p className="text-muted">
             {book.chapters} {book.chapters === 1 ? "capítulo" : "capítulos"}
           </p>
+          <Link
+            href={`/mapa-biblia/livros/${book.slug}`}
+            className="flex min-h-[44px] items-center font-semibold text-primary"
+          >
+            Ver resumo e ensinamentos →
+          </Link>
         </header>
 
         <div className="grid grid-cols-5 gap-2">
